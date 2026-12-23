@@ -1,0 +1,197 @@
+body {
+    background: #111;
+    color: #fff;
+    font-family: sans-serif;
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-start;
+    min-height: 100vh;
+    padding-top: 50px;
+}
+
+h1 {
+    text-align: center;
+    font-size: clamp(1.5rem, 4vw, 2.5rem);
+}
+
+#picker {
+    margin: 0 auto;
+    min-width: 300px;
+}
+
+#effect-wrapper {
+    width: 90%;
+    max-width: 500px;
+    margin: 30px auto 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+input,
+select,
+output,
+button {
+    width: 100%;
+    box-sizing: border-box;
+    padding: 10px;
+    font-size: 1rem;
+    background: #222;
+    color: #fff;
+    border: 1px solid #555;
+    border-radius: 5px;
+    margin-bottom: 10px;
+}
+
+label {
+    font-size: 1rem;
+    margin-bottom: 5px;
+    text-align: left;
+    width: 100%;
+}
+
+.wrapper {
+    width: 100%;
+    max-width: 500px;
+    margin-bottom: 10px;
+    display: none; /* standaard verborgen */
+    flex-direction: column;
+}
+
+#scroll-options {
+    margin-top: 10px;
+}
+
+
+
+
+
+.slider-row {
+  display: flex;
+  align-items: center;
+  width: 100%;
+  margin-bottom: 5px;
+}
+
+.slider-row label {
+  margin: 0;
+}
+
+.switch-lr {
+  margin-left: auto; /* duwt de switch helemaal naar rechts */
+}
+.switch-yn {
+    margin-left: auto; /* duwt de switch helemaal naar rechts */
+}
+.switch-lr {
+    position: relative;
+    display: inline-block;
+    width: 70px; /* iets breder */
+    height: 34px; /* hoger zodat de knop mooi past */
+}
+.switch-yn {
+    position: relative;
+    display: inline-block;
+    width: 70px; /* iets breder */
+    height: 34px; /* hoger zodat de knop mooi past */
+}
+.switch-lr input {
+    display: none;
+}
+.switch-yn input {
+    display: none;
+}
+.slider-lr{
+    position: absolute;
+    cursor: pointer;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background-color: #444;
+    transition: .4s;
+    border-radius: 34px;
+}
+.slider-yn {
+    position: absolute;
+    cursor: pointer;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background-color: #444;
+    transition: .4s;
+    border-radius: 34px;
+}
+.slider-lr:before {
+  position: absolute;
+  content: "←"; /* standaard links */
+  height: 26px; width: 26px;
+  left: 4px; top: 4px;
+  background-color: #fff;
+  color: #111;
+  font-size: 18px;   /* dikker pijltje */
+  font-weight: bold; /* extra dik */
+  line-height: 26px;
+  text-align: center;
+  border-radius: 50%;
+  transition: .4s;
+}
+.slider-yn:before {
+    position: absolute;
+    content: "nee"; /* standaard links */
+    height: 26px;
+    width: 26px;
+    left: 4px;
+    top: 4px;
+    background-color: #fff;
+    color: #111;
+    /* font-size: 18px; /* dikker */
+    /* font-weight: bold; /* extra dik */
+    line-height: 26px;
+    text-align: center;
+    border-radius: 50%;
+    transition: .4s;
+}
+.snake-controls {
+    display: grid;
+    grid-template-columns: repeat(3, 60px);
+    grid-template-rows: repeat(3, 60px);
+    gap: 5px;
+    justify-content: center;
+    margin: 10px 0;
+}
+
+.snake-controls button {
+    font-size: 1.5rem;
+    margin: 0;
+    padding: 0;
+    cursor: pointer;
+}
+.snake-up { grid-area: 1 / 2; }
+.snake-left { grid-area: 2 / 1; }
+.snake-down { grid-area: 3 / 2; }
+.snake-right { grid-area: 2 / 3; }
+
+input:not(:checked) + .slider-lr {
+    background-color: #c33;
+}
+input:not(:checked) + .slider-yn {
+    background-color: #c33;
+}
+input:checked + .slider-lr {
+    background-color: #2196F3;
+}
+input:checked + .slider-yn {
+    background-color: #2196F3;
+}
+input:checked + .slider-lr:before {
+  transform: translateX(28px);
+  content: "→"; /* rechts */
+}
+input:checked + .slider-yn:before {
+    transform: translateX(28px);
+    content: "ja"; /* yes */
+}
