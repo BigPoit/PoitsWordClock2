@@ -204,6 +204,13 @@
     const effectSelect = document.getElementById("effect");
     const startButton = document.getElementById("start-effect");
     const connectionStatus = document.getElementById("connection-status");
+    const otaAppStatus = document.getElementById("ota-app-status");
+    const otaWebStatus = document.getElementById("ota-web-status");
+    const otaStart = document.getElementById("ota-start");
+    otaStart.addEventListener("click", () => {
+        otaStart.disabled = true;
+        wsSendText("otastart");
+    });
     document.querySelectorAll("#effect-wrapper input, #effect-wrapper button, #effect-wrapper select").forEach(element => {
         if (element !== effectSelect) element.disabled = true;
     });
@@ -1038,7 +1045,10 @@
             connectionStatus.textContent = "Verbonden; kleur ophalen...";
             try { wsEffect.send("getstate"); } catch (e) { }
             effectTimer = setInterval(() => {
-                if (wsEffect.readyState === WebSocket.OPEN) wsEffect.send("geteffect");
+                if (wsEffect.readyState === WebSocket.OPEN) {
+                    wsEffect.send("geteffect");
+                    wsEffect.send("getota");
+                }
             }, 2000);
             snakeTimer = setInterval(() => {
                 if (wsEffect.readyState === WebSocket.OPEN && activeEffect === "SNAKE")
@@ -1093,6 +1103,9 @@
             lastColorSend = -Infinity;
             connectionStatus.textContent = "Verbinding verbroken; opnieuw verbinden...";
             snakeStatus.textContent = "Verbinding verbroken.";
+            otaStart.disabled = true;
+            otaAppStatus.textContent = "App: verbinding verbroken.";
+            otaWebStatus.textContent = "Webbestanden: verbinding verbroken.";
             setTimeout(connectEffect, 3000);
         };
 
@@ -1160,6 +1173,35 @@
                 if (refreshRipples) wsSendText("getripples");
                 if (refreshHourglass) wsSendText("gethourglass");
                 if (refreshFireflies) wsSendText("getfireflies");
+                return;
+            }
+            if (typeof msg === "string" && msg.startsWith("otastatus:")) {
+                const [state, firmware, web, installed, available, error] = msg.slice(10).split(",");
+                const hasUpdate = firmware === "1" || web === "1";
+                otaStart.hidden = !(state === "ready" && hasUpdate);
+                otaStart.disabled = state !== "ready" || !hasUpdate;
+                if (state === "checking") {
+                    otaAppStatus.textContent = "App: controleren op updates...";
+                    otaWebStatus.textContent = "Webbestanden: controleren op wijzigingen...";
+                } else if (state === "updating") {
+                    otaAppStatus.textContent = firmware === "1"
+                        ? "App: update wordt geïnstalleerd; de klok herstart straks."
+                        : `App: blijft ongewijzigd (versie ${installed}).`;
+                    otaWebStatus.textContent = web === "1"
+                        ? "Webbestanden: worden bijgewerkt; de klok herstart straks."
+                        : "Webbestanden: blijven ongewijzigd.";
+                } else if (state === "error") {
+                    const message = `Controle of update mislukt: ${error}. Er wordt opnieuw gecontroleerd; herstart als de fout blijft.`;
+                    otaAppStatus.textContent = `App: ${message}`;
+                    otaWebStatus.textContent = `Webbestanden: ${message}`;
+                } else if (state === "ready") {
+                    otaAppStatus.textContent = firmware === "1"
+                        ? `App: update beschikbaar (huidig ${installed}, beschikbaar ${available}).`
+                        : `App: geen nieuwe versie beschikbaar (huidig ${installed}).`;
+                    otaWebStatus.textContent = web === "1"
+                        ? "Webbestanden: gewijzigde bestanden beschikbaar."
+                        : "Webbestanden: geen wijzigingen beschikbaar.";
+                }
                 return;
             }
             if (typeof msg === "string" && msg.startsWith("effect:")) {

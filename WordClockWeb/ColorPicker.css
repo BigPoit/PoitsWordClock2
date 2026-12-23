@@ -21,6 +21,11 @@ h1 {
     min-width: 300px;
 }
 
+#ota-controls {
+    width: 90%;
+    max-width: 500px;
+}
+
 #effect-wrapper {
     width: 90%;
     max-width: 500px;

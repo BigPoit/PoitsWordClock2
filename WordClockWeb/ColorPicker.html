@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Matrix Color Picker</title>
+    <title>Poits Word Clock</title>
     <link rel="icon" href="/favicon.png" type="image/png" />
     <script type="text/javascript" src="/iro.min.js"></script>
     <link rel="stylesheet" href="ColorPicker.css">
@@ -14,6 +14,11 @@
     <div id="picker"></div>
     <p>Kleur wordt tijdens bewegen live getoond en bij loslaten opgeslagen.</p>
     <p id="connection-status" role="status">Verbinding maken...</p>
+    <div id="ota-controls">
+        <p id="ota-app-status" role="status">App: updatecontrole voorbereiden...</p>
+        <p id="ota-web-status" role="status">Webbestanden: updatecontrole voorbereiden...</p>
+        <button id="ota-start" type="button" disabled hidden>Start update</button>
+    </div>
 
     <div id="effect-wrapper">
         <p>Woordklok, bericht runner, regenboog, the matrix en vuur zijn beschikbaar; andere effecten volgen later.</p>
