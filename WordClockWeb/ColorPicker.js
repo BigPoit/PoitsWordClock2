@@ -32,300 +32,348 @@
     // ===========================
     // DOM elements
     // ===========================
-    const HETISynSlider = document.getElementById("HETIS-yn");
-    const brightnessClockSlider = document.getElementById("brightness-clock");
-    const brightnessClockValue = document.getElementById("brightness-clock-value");
+    const HETISynSlider             = document.getElementById("HETIS-yn");
+    const brightnessClockSlider     = document.getElementById("brightness-clock");
+    const brightnessClockValue      = document.getElementById("brightness-clock-value");
 
-    const scrollOptions = document.getElementById("scroll-options");
-    const scrollText = document.getElementById("scroll-text");
-    const scrollDuration = document.getElementById("scroll-duration");
-    const scrollSpeedSlider = document.getElementById("scroll-speed");
-    const scrollSpeedValue = document.getElementById("scroll-speed-value");
-    const scrollBrightnessSlider = document.getElementById("scroll-brightness");
-    const scrollBrightnessValue = document.getElementById("scroll-brightness-value");
+    const scrollOptions             = document.getElementById("scroll-options");
+    const scrollText                = document.getElementById("scroll-text");
+    const scrollDuration            = document.getElementById("scroll-duration");
+    const scrollSpeedSlider         = document.getElementById("scroll-speed");
+    const scrollSpeedValue          = document.getElementById("scroll-speed-value");
+    const scrollBrightnessSlider    = document.getElementById("scroll-brightness");
+    const scrollBrightnessValue     = document.getElementById("scroll-brightness-value");
 
-    const rainbowControls = document.getElementById("rainbowControls");
-    const rainbowSpeedSlider = document.getElementById("rainbow-speed");
-    const rainbowSpeedValue = document.getElementById("rainbow-speed-value");
-    const brightnessRainbowSlider = document.getElementById("brightness-rainbow");
-    const brightnessRainbowValue = document.getElementById("brightness-rainbow-value");
+    const rainbowControls           = document.getElementById("rainbowControls");
+    const rainbowSpeedSlider        = document.getElementById("rainbow-speed");
+    const rainbowSpeedValue         = document.getElementById("rainbow-speed-value");
+    const brightnessRainbowSlider   = document.getElementById("brightness-rainbow");
+    const brightnessRainbowValue    = document.getElementById("brightness-rainbow-value");
 
-    const matrixControls = document.getElementById("matrixControls");
-    const matrixSpeedSlider = document.getElementById("matrix-speed");
-    const matrixSpeedValue = document.getElementById("matrix-speed-value");
-    const brightnessMatrixSlider = document.getElementById("brightness-matrix");
-    const brightnessMatrixValue = document.getElementById("brightness-matrix-value");
-    const matrixTrail = document.getElementById("matrix-trail");
-    const matrixTrailValue = document.getElementById("matrix-trail-value");
+    const matrixControls            = document.getElementById("matrixControls");
+    const matrixSpeedSlider         = document.getElementById("matrix-speed");
+    const matrixSpeedValue          = document.getElementById("matrix-speed-value");
+    const brightnessMatrixSlider    = document.getElementById("brightness-matrix");
+    const brightnessMatrixValue     = document.getElementById("brightness-matrix-value");
+    const matrixTrail               = document.getElementById("matrix-trail");
+    const matrixTrailValue          = document.getElementById("matrix-trail-value");
 
-    const fireControls = document.getElementById("fireControls");
-    const fireSpeedSlider = document.getElementById("fire-speed");
-    const fireSpeedValue = document.getElementById("fire-speed-value");
-    const fireIntensitySlider = document.getElementById("fire-intensity");
-    const fireIntensityValue = document.getElementById("fire-intensity-value");
-    const brightnessFireSlider = document.getElementById("brightness-fire");
-    const brightnessFireValue = document.getElementById("brightness-fire-value");
+    const fireControls              = document.getElementById("fireControls");
+    const fireSpeedSlider           = document.getElementById("fire-speed");
+    const fireSpeedValue            = document.getElementById("fire-speed-value");
+    const fireIntensitySlider       = document.getElementById("fire-intensity");
+    const fireIntensityValue        = document.getElementById("fire-intensity-value");
+    const brightnessFireSlider      = document.getElementById("brightness-fire");
+    const brightnessFireValue       = document.getElementById("brightness-fire-value");
 
-    const wavesControls = document.getElementById("wavesControls");
-    const wavePalette = document.getElementById("wave-palette");
-    const waveSpeedSlider = document.getElementById("wave-speed");
-    const waveSpeedValue = document.getElementById("wave-speed-value");
-    const waveScrollSlider = document.getElementById("wave-scroll");
-    const waveScrollValue = document.getElementById("wave-scroll-value");
-    const waveColorShiftSlider = document.getElementById("wave-color-shift");
-    const waveColorShiftValue = document.getElementById("wave-color-shift-value");
-    const waveColorSpeedSlider = document.getElementById("wave-color-speed");
-    const waveColorSpeedValue = document.getElementById("wave-color-speed-value");
-    const brightnessWaveSlider = document.getElementById("brightness-wave");
-    const brightnessWaveValue = document.getElementById("brightness-wave-value");
+    const wavesControls             = document.getElementById("wavesControls");
+    const wavePalette               = document.getElementById("wave-palette");
+    const waveSpeedSlider           = document.getElementById("wave-speed");
+    const waveSpeedValue            = document.getElementById("wave-speed-value");
+    const waveScrollSlider          = document.getElementById("wave-scroll");
+    const waveScrollValue           = document.getElementById("wave-scroll-value");
+    const waveColorShiftSlider      = document.getElementById("wave-color-shift");
+    const waveColorShiftValue       = document.getElementById("wave-color-shift-value");
+    const waveColorSpeedSlider      = document.getElementById("wave-color-speed");
+    const waveColorSpeedValue       = document.getElementById("wave-color-speed-value");
+    const brightnessWaveSlider      = document.getElementById("brightness-wave");
+    const brightnessWaveValue       = document.getElementById("brightness-wave-value");
 
-    const plasmaControls = document.getElementById("plasmaControls");
-    const plasmaPalette = document.getElementById("plasma-palette");
-    const plasmaSpeedSlider = document.getElementById("plasma-speed");
-    const plasmaSpeedValue = document.getElementById("plasma-speed-value");
-    const plasmaScaleSlider = document.getElementById("plasma-scale");
-    const plasmaScaleValue = document.getElementById("plasma-scale-value");
-    const brightnessPlasmaSlider = document.getElementById("brightness-plasma");
-    const brightnessPlasmaValue = document.getElementById("brightness-plasma-value");
+    const plasmaControls            = document.getElementById("plasmaControls");
+    const plasmaPalette             = document.getElementById("plasma-palette");
+    const plasmaSpeedSlider         = document.getElementById("plasma-speed");
+    const plasmaSpeedValue          = document.getElementById("plasma-speed-value");
+    const plasmaScaleSlider         = document.getElementById("plasma-scale");
+    const plasmaScaleValue          = document.getElementById("plasma-scale-value");
+    const brightnessPlasmaSlider    = document.getElementById("brightness-plasma");
+    const brightnessPlasmaValue     = document.getElementById("brightness-plasma-value");
 
-    const snowControls = document.getElementById("snowControls");
-    const snowSpeedSlider = document.getElementById("snow-speed");
-    const snowSpeedValue = document.getElementById("snow-speed-value");
-    const snowCountSlider = document.getElementById("snow-count");
-    const snowCountValue = document.getElementById("snow-count-value");
-    const snowWindSlider = document.getElementById("snow-wind");
-    const snowWindValue = document.getElementById("snow-wind-value");
-    const brightnessSnowSlider = document.getElementById("brightness-snow");
-    const brightnessSnowValue = document.getElementById("brightness-snow-value");
+    const snowControls              = document.getElementById("snowControls");
+    const snowSpeedSlider           = document.getElementById("snow-speed");
+    const snowSpeedValue            = document.getElementById("snow-speed-value");
+    const snowCountSlider           = document.getElementById("snow-count");
+    const snowCountValue            = document.getElementById("snow-count-value");
+    const snowWindSlider            = document.getElementById("snow-wind");
+    const snowWindValue             = document.getElementById("snow-wind-value");
+    const brightnessSnowSlider      = document.getElementById("brightness-snow");
+    const brightnessSnowValue       = document.getElementById("brightness-snow-value");
 
-    const starsControls = document.getElementById("starsControls");
-    const starsCountSlider = document.getElementById("stars-count");
-    const starsCountValue = document.getElementById("stars-count-value");
-    const starsDimTimeSlider = document.getElementById("stars-dimtime");
-    const starsDimTimeValue = document.getElementById("stars-dimtime-value");
-    const starsAppSpeedSlider = document.getElementById("stars-appspeed");
-    const starsAppSpeedValue = document.getElementById("stars-appspeed-value");
-    const starsColorModeSlider = document.getElementById("stars-colormode");
-    const starsColorModeValue = document.getElementById("stars-colormode-value");
-    const brightnessStarsSlider = document.getElementById("brightness-stars");
-    const brightnessStarsValue = document.getElementById("brightness-stars-value");
+    const starsControls             = document.getElementById("starsControls");
+    const starsCountSlider          = document.getElementById("stars-count");
+    const starsCountValue           = document.getElementById("stars-count-value");
+    const starsDimTimeSlider        = document.getElementById("stars-dimtime");
+    const starsDimTimeValue         = document.getElementById("stars-dimtime-value");
+    const starsAppSpeedSlider       = document.getElementById("stars-appspeed");
+    const starsAppSpeedValue        = document.getElementById("stars-appspeed-value");
+    const starsColorModeSlider      = document.getElementById("stars-colormode");
+    const starsColorModeValue       = document.getElementById("stars-colormode-value");
+    const brightnessStarsSlider     = document.getElementById("brightness-stars");
+    const brightnessStarsValue      = document.getElementById("brightness-stars-value");
 
-    const warpControls = document.getElementById("warpControls");
-    const warpPalette = document.getElementById("warp-palette");
-    const warpSpeedSlider = document.getElementById("warp-speed");
-    const warpSpeedValue = document.getElementById("warp-speed-value");
-    const brightnessWarpSlider = document.getElementById("brightness-warp");
-    const brightnessWarpValue = document.getElementById("brightness-warp-value");
-    const warpAngleStepSlider = document.getElementById("warp-anglestep");
-    const warpAngleStepValue = document.getElementById("warp-anglestep-value");
-    const warpColorStepSlider = document.getElementById("warp-colorstep");
-    const warpColorStepValue = document.getElementById("warp-colorstep-value");
-    const warpDirectionSlider = document.getElementById("warp-direction");
-    const warpMode = document.getElementById("warp-mode");
+    const warpControls              = document.getElementById("warpControls");
+    const warpPalette               = document.getElementById("warp-palette");
+    const warpSpeedSlider           = document.getElementById("warp-speed");
+    const warpSpeedValue            = document.getElementById("warp-speed-value");
+    const brightnessWarpSlider      = document.getElementById("brightness-warp");
+    const brightnessWarpValue       = document.getElementById("brightness-warp-value");
+    const warpAngleStepSlider       = document.getElementById("warp-anglestep");
+    const warpAngleStepValue        = document.getElementById("warp-anglestep-value");
+    const warpColorStepSlider       = document.getElementById("warp-colorstep");
+    const warpColorStepValue        = document.getElementById("warp-colorstep-value");
+    const warpDirectionSlider       = document.getElementById("warp-direction");
+    const warpMode                  = document.getElementById("warp-mode");
 
-    const fwControls = document.getElementById("fwControls");
-    const fwCountSlider = document.getElementById("fw-count");
-    const fwCountValue = document.getElementById("fw-count-value");
-    const fwSpeedSlider = document.getElementById("fw-speed");
-    const fwSpeedValue = document.getElementById("fw-speed-value");
-    const fwFadeSpeedSlider = document.getElementById("fw-fade-speed");
-    const fwFadeSpeedValue = document.getElementById("fw-fade-speed-value");
-    const fwTwinkleSlider = document.getElementById("fw-twinkle");
-    const fwTwinkleValue = document.getElementById("fw-twinkle-value");
-    const fwCometSlider = document.getElementById("fw-comet");
-    const fwCometValue = document.getElementById("fw-comet-value");
-    const fwBurstSlider = document.getElementById("fw-burst");
-    const fwBurstValue = document.getElementById("fw-burst-value");
-    const fwBrightnessSlider = document.getElementById("fw-brightness");
-    const fwBrightnessValue = document.getElementById("fw-brightness-value");
+    const fwControls                = document.getElementById("fwControls");
+    const fwCountSlider             = document.getElementById("fw-count");
+    const fwCountValue              = document.getElementById("fw-count-value");
+    const fwSpeedSlider             = document.getElementById("fw-speed");
+    const fwSpeedValue              = document.getElementById("fw-speed-value");
+    const fwFadeSpeedSlider         = document.getElementById("fw-fade-speed");
+    const fwFadeSpeedValue          = document.getElementById("fw-fade-speed-value");
+    const fwTwinkleSlider           = document.getElementById("fw-twinkle");
+    const fwTwinkleValue            = document.getElementById("fw-twinkle-value");
+    const fwCometSlider             = document.getElementById("fw-comet");
+    const fwCometValue              = document.getElementById("fw-comet-value");
+    const fwBurstSlider             = document.getElementById("fw-burst");
+    const fwBurstValue              = document.getElementById("fw-burst-value");
+    const fwBrightnessSlider        = document.getElementById("fw-brightness");
+    const fwBrightnessValue         = document.getElementById("fw-brightness-value");
 
-    const auControls = document.getElementById("auControls");
-    const auPalette = document.getElementById("au-palette");
-    const auTimeSlider = document.getElementById("au-time");
-    const auTimeValue = document.getElementById("au-time-value");
-    const auSpeedSlider = document.getElementById("au-speed");
-    const auSpeedValue = document.getElementById("au-speed-value");
-    const auScaleSlider = document.getElementById("au-scale");
-    const auScaleValue = document.getElementById("au-scale-value");
-    const auYoffsetSlider = document.getElementById("au-yoffset");
-    const auYoffsetValue = document.getElementById("au-yoffset-value");
-    const brightnessAuSlider = document.getElementById("brightness-au");
-    const brightnessAuValue = document.getElementById("brightness-au-value");
+    const auControls                = document.getElementById("auControls");
+    const auPalette                 = document.getElementById("au-palette");
+    const auTimeSlider              = document.getElementById("au-time");
+    const auTimeValue               = document.getElementById("au-time-value");
+    const auSpeedSlider             = document.getElementById("au-speed");
+    const auSpeedValue              = document.getElementById("au-speed-value");
+    const auScaleSlider             = document.getElementById("au-scale");
+    const auScaleValue              = document.getElementById("au-scale-value");
+    const auYoffsetSlider           = document.getElementById("au-yoffset");
+    const auYoffsetValue            = document.getElementById("au-yoffset-value");
+    const brightnessAuSlider        = document.getElementById("brightness-au");
+    const brightnessAuValue         = document.getElementById("brightness-au-value");
 
-    const confControls = document.getElementById("confControls");
-    const confDensitySlider = document.getElementById("conf-density");
-    const confDensityValue = document.getElementById("conf-density-value");
-    const confSpeedSlider = document.getElementById("conf-speed");
-    const confSpeedValue = document.getElementById("conf-speed-value");
-    const confFadeSlider = document.getElementById("conf-fade");
-    const confFadeValue = document.getElementById("conf-fade-value");
-    const confSatSlider = document.getElementById("conf-sat");
-    const confSatValue = document.getElementById("conf-sat-value");
-    const brightnessConfSlider = document.getElementById("brightness-conf");
+    const confControls              = document.getElementById("confControls");
+    const confDensitySlider         = document.getElementById("conf-density");
+    const confDensityValue          = document.getElementById("conf-density-value");
+    const confSpeedSlider           = document.getElementById("conf-speed");
+    const confSpeedValue            = document.getElementById("conf-speed-value");
+    const confFadeSlider            = document.getElementById("conf-fade");
+    const confFadeValue             = document.getElementById("conf-fade-value");
+    const confSatSlider             = document.getElementById("conf-sat");
+    const confSatValue              = document.getElementById("conf-sat-value");
+    const brightnessConfSlider      = document.getElementById("brightness-conf");
 
-    const brightnessConfValue = document.getElementById("brightness-conf-value");
+    const brightnessConfValue       = document.getElementById("brightness-conf-value");
 
-    const snakeControls = document.getElementById("snakeControls");
-    const snakeLengthModeSlider = document.getElementById("snake-lengthmode");
-    const snakeLengthModeValue = document.getElementById("snake-lengthmode-value");
-    const brightnessSnakeSlider = document.getElementById("brightness-snake");
-    const brightnessSnakeValue = document.getElementById("brightness-snake-value");
-    const snakeTargetsSlider = document.getElementById("snake-targets");
-    const snakeTargetsValue = document.getElementById("snake-targets-value");
-    const snakeScore = document.getElementById("snake-score");
-    const snakeHighScore = document.getElementById("snake-highscore");
-    const snakeStatus = document.getElementById("snake-status");
-    const snakeRestart = document.getElementById("snake-restart");
-    const snakeButtons = ["snake-up", "snake-right", "snake-down", "snake-left"]
-        .map(id => document.getElementById(id));
+    const snakeControls             = document.getElementById("snakeControls");
+    const snakeLengthModeSlider     = document.getElementById("snake-lengthmode");
+    const snakeLengthModeValue      = document.getElementById("snake-lengthmode-value");
+    const brightnessSnakeSlider     = document.getElementById("brightness-snake");
+    const brightnessSnakeValue      = document.getElementById("brightness-snake-value");
+    const snakeTargetsSlider        = document.getElementById("snake-targets");
+    const snakeTargetsValue         = document.getElementById("snake-targets-value");
+    const snakeScore                = document.getElementById("snake-score");
+    const snakeHighScore            = document.getElementById("snake-highscore");
+    const snakeStatus               = document.getElementById("snake-status");
+    const snakeRestart              = document.getElementById("snake-restart");
+    const snakeButtons              = ["snake-up", "snake-right", "snake-down", "snake-left"].map(id => document.getElementById(id));
 
-    const rippleControls = document.getElementById("rippleControls");
-    const ripplePalette = document.getElementById("ripple-palette");
-    const rippleSpeed = document.getElementById("ripple-speed");
-    const rippleSpeedValue = document.getElementById("ripple-speed-value");
-    const rippleCount = document.getElementById("ripple-count");
-    const rippleCountValue = document.getElementById("ripple-count-value");
-    const rippleBrightness = document.getElementById("ripple-brightness");
-    const rippleBrightnessValue = document.getElementById("ripple-brightness-value");
-    const hourglassControls = document.getElementById("hourglassControls");
-    const hourglassSpeed = document.getElementById("hourglass-speed");
-    const hourglassSpeedValue = document.getElementById("hourglass-speed-value");
-    const hourglassBrightness = document.getElementById("hourglass-brightness");
-    const hourglassBrightnessValue = document.getElementById("hourglass-brightness-value");
-    const firefliesControls = document.getElementById("firefliesControls");
-    const flyPalette = document.getElementById("fly-palette");
-    const flySpeed = document.getElementById("fly-speed");
-    const flySpeedValue = document.getElementById("fly-speed-value");
-    const flyCount = document.getElementById("fly-count");
-    const flyCountValue = document.getElementById("fly-count-value");
-    const flyBrightness = document.getElementById("fly-brightness");
-    const flyBrightnessValue = document.getElementById("fly-brightness-value");
+    const rippleControls            = document.getElementById("rippleControls");
+    const ripplePalette             = document.getElementById("ripple-palette");
+    const rippleSpeed               = document.getElementById("ripple-speed");
+    const rippleSpeedValue          = document.getElementById("ripple-speed-value");
+    const rippleCount               = document.getElementById("ripple-count");
+    const rippleCountValue          = document.getElementById("ripple-count-value");
+    const rippleBrightness          = document.getElementById("ripple-brightness");
+    const rippleBrightnessValue     = document.getElementById("ripple-brightness-value");
+    const hourglassControls         = document.getElementById("hourglassControls");
+    const hourglassSpeed            = document.getElementById("hourglass-speed");
+    const hourglassSpeedValue       = document.getElementById("hourglass-speed-value");
+    const hourglassBrightness       = document.getElementById("hourglass-brightness");
+    const hourglassBrightnessValue  = document.getElementById("hourglass-brightness-value");
+    const firefliesControls         = document.getElementById("firefliesControls");
+    const flyPalette                = document.getElementById("fly-palette");
+    const flySpeed                  = document.getElementById("fly-speed");
+    const flySpeedValue             = document.getElementById("fly-speed-value");
+    const flyCount                  = document.getElementById("fly-count");
+    const flyCountValue             = document.getElementById("fly-count-value");
+    const flyBrightness             = document.getElementById("fly-brightness");
+    const flyBrightnessValue        = document.getElementById("fly-brightness-value");
 
-    const effectSelect = document.getElementById("effect");
-    const startButton = document.getElementById("start-effect");
-    const connectionStatus = document.getElementById("connection-status");
-    const otaAppStatus = document.getElementById("ota-app-status");
-    const otaWebStatus = document.getElementById("ota-web-status");
-    const otaStart = document.getElementById("ota-start");
+    const effectSelect              = document.getElementById("effect");
+    const startButton               = document.getElementById("start-effect");
+    const connectionStatus          = document.getElementById("connection-status");
+    const otaAppStatus              = document.getElementById("ota-app-status");
+    const otaWebStatus              = document.getElementById("ota-web-status");
+    const otaStart                  = document.getElementById("ota-start");
+
     otaStart.addEventListener("click", () => {
         otaStart.disabled = true;
         wsSendText("otastart");
     });
+
     document.querySelectorAll("#effect-wrapper input, #effect-wrapper button, #effect-wrapper select").forEach(element => {
         if (element !== effectSelect) element.disabled = true;
     });
+
     Array.from(effectSelect.options).forEach(option => {
-        option.disabled = !["SCROLLMESSAGE", "WORDCLOCK", "RAINBOW", "MATRIX_RAIN", "FIRE", "WAVES", "PLASMA", "SNOW", "STARS", "WARP", "FIREWORK", "AURORA", "CONFETTI", "SNAKE", "RIPPLES", "HOURGLASS", "FIREFLIES"].includes(option.value);
+        option.disabled = !["SCROLLMESSAGE", 
+                            "WORDCLOCK", 
+                            "RAINBOW", 
+                            "MATRIX_RAIN", 
+                            "FIRE", 
+                            "WAVES", 
+                            "PLASMA", 
+                            "SNOW", 
+                            "STARS", 
+                            "WARP", 
+                            "FIREWORK", 
+                            "AURORA", 
+                            "CONFETTI", 
+                            "SNAKE", 
+                            "RIPPLES", 
+                            "HOURGLASS", 
+                            "FIREFLIES"].includes(option.value);
     });
-    effectSelect.value = "SCROLLMESSAGE";
-    scrollText.disabled = false;
-    HETISynSlider.disabled = false;
-    brightnessClockSlider.disabled = false;
-    scrollDuration.disabled = false;
-    scrollSpeedSlider.disabled = false;
-    scrollBrightnessSlider.disabled = false;
-    rainbowSpeedSlider.disabled = false;
-    brightnessRainbowSlider.disabled = false;
-    matrixSpeedSlider.disabled = false;
-    brightnessMatrixSlider.disabled = false;
-    matrixTrail.disabled = false;
-    fireSpeedSlider.disabled = false;
-    fireIntensitySlider.disabled = false;
-    brightnessFireSlider.disabled = false;
-    wavePalette.disabled = false;
-    waveSpeedSlider.disabled = false;
-    waveScrollSlider.disabled = false;
-    waveColorShiftSlider.disabled = false;
-    waveColorSpeedSlider.disabled = false;
-    brightnessWaveSlider.disabled = false;
-    plasmaPalette.disabled = false;
-    plasmaSpeedSlider.disabled = false;
-    plasmaScaleSlider.disabled = false;
-    brightnessPlasmaSlider.disabled = false;
-    snowSpeedSlider.disabled = false;
-    snowCountSlider.disabled = false;
-    snowWindSlider.disabled = false;
-    brightnessSnowSlider.disabled = false;
-    starsCountSlider.disabled = false;
-    starsDimTimeSlider.disabled = false;
-    starsAppSpeedSlider.disabled = false;
-    starsColorModeSlider.disabled = false;
-    brightnessStarsSlider.disabled = false;
-    warpPalette.disabled = false;
-    warpMode.disabled = false;
-    warpSpeedSlider.disabled = false;
-    brightnessWarpSlider.disabled = false;
-    warpAngleStepSlider.disabled = false;
-    warpColorStepSlider.disabled = false;
-    warpDirectionSlider.disabled = false;
-    [fwCountSlider, fwSpeedSlider, fwFadeSpeedSlider, fwTwinkleSlider, fwCometSlider, fwBurstSlider, fwBrightnessSlider]
-        .forEach(slider => { slider.disabled = false; });
-    [auPalette, auTimeSlider, auSpeedSlider, auScaleSlider, auYoffsetSlider, brightnessAuSlider]
-        .forEach(control => { control.disabled = false; });
-    [confDensitySlider, confSpeedSlider, confFadeSlider, confSatSlider, brightnessConfSlider]
-        .forEach(control => { control.disabled = false; });
-    [snakeLengthModeSlider, brightnessSnakeSlider, snakeTargetsSlider, snakeRestart, ...snakeButtons]
-        .forEach(control => { control.disabled = false; });
-    [ripplePalette, rippleSpeed, rippleCount, rippleBrightness]
-        .forEach(control => { control.disabled = false; });
-    [hourglassSpeed, hourglassBrightness].forEach(control => { control.disabled = false; });
-    [flyPalette, flySpeed, flyCount, flyBrightness].forEach(control => { control.disabled = false; });
+
+    effectSelect.value                  = "SCROLLMESSAGE";
+    scrollText.disabled                 = false;
+    HETISynSlider.disabled              = false;
+    brightnessClockSlider.disabled      = false;
+    scrollDuration.disabled             = false;
+    scrollSpeedSlider.disabled          = false;
+    scrollBrightnessSlider.disabled     = false;
+    rainbowSpeedSlider.disabled         = false;
+    brightnessRainbowSlider.disabled    = false;
+    matrixSpeedSlider.disabled          = false;
+    brightnessMatrixSlider.disabled     = false;
+    matrixTrail.disabled                = false;
+    fireSpeedSlider.disabled            = false;
+    fireIntensitySlider.disabled        = false;
+    brightnessFireSlider.disabled       = false;
+    wavePalette.disabled                = false;
+    waveSpeedSlider.disabled            = false;
+    waveScrollSlider.disabled           = false;
+    waveColorShiftSlider.disabled       = false;
+    waveColorSpeedSlider.disabled       = false;
+    brightnessWaveSlider.disabled       = false;
+    plasmaPalette.disabled              = false;
+    plasmaSpeedSlider.disabled          = false;
+    plasmaScaleSlider.disabled          = false;
+    brightnessPlasmaSlider.disabled     = false;
+    snowSpeedSlider.disabled            = false;
+    snowCountSlider.disabled            = false;
+    snowWindSlider.disabled             = false;
+    brightnessSnowSlider.disabled       = false;
+    starsCountSlider.disabled           = false;
+    starsDimTimeSlider.disabled         = false;
+    starsAppSpeedSlider.disabled        = false;
+    starsColorModeSlider.disabled       = false;
+    brightnessStarsSlider.disabled      = false;
+    warpPalette.disabled                = false;
+    warpMode.disabled                   = false;
+    warpSpeedSlider.disabled            = false;
+    brightnessWarpSlider.disabled       = false;
+    warpAngleStepSlider.disabled        = false;
+    warpColorStepSlider.disabled        = false;
+    warpDirectionSlider.disabled        = false;
+
+    [fwCountSlider, 
+        fwSpeedSlider, 
+        fwFadeSpeedSlider, 
+        fwTwinkleSlider, 
+        fwCometSlider, 
+        fwBurstSlider, 
+        fwBrightnessSlider].forEach(slider => { slider.disabled = false; });
+    
+    [auPalette, 
+        auTimeSlider, 
+        auSpeedSlider, 
+        auScaleSlider, 
+        auYoffsetSlider, 
+        brightnessAuSlider].forEach(control => { control.disabled = false; });
+    
+    [confDensitySlider, 
+        confSpeedSlider, 
+        confFadeSlider, 
+        confSatSlider, 
+        brightnessConfSlider].forEach(control => { control.disabled = false; });
+    
+    [snakeLengthModeSlider, 
+        brightnessSnakeSlider, 
+        snakeTargetsSlider, 
+        snakeRestart, 
+        ...snakeButtons].forEach(control => { control.disabled = false; });
+    
+    [ripplePalette, 
+        rippleSpeed, 
+        rippleCount, 
+        rippleBrightness].forEach(control => { control.disabled = false; });
+    
+    [hourglassSpeed, 
+        hourglassBrightness].forEach(control => { control.disabled = false; });
+    
+    [flyPalette, 
+        flySpeed, 
+        flyCount, 
+        flyBrightness].forEach(control => { control.disabled = false; });
+    
     startButton.disabled = false;
 
     // ===========================
     // Palettes
     // ===========================
     const paletteOptions = [
-        { value: "analogous", label: "analogous" },
-        { value: "aurora_green", label: "aurora_green" },
-        { value: "aurora_purple", label: "aurora_purple" },
-        { value: "autumn_19", label: "autumn_19" },
-        { value: "bhw1_28", label: "bhw1_28" },
-        { value: "bhw2_49", label: "bhw2_49" },
-        { value: "black_blue_magenta_white", label: "black_blue_magenta_white" },
-        { value: "black_magenta_red", label: "black_magenta_red" },
-        { value: "black_red_maganta_yellow", label: "black_red_maganta_yellow" },
-        { value: "black_white", label: "black_white" },
-        { value: "blue_cyan_yellow", label: "blue_cyan_yellow" },
-        { value: "cloud", label: "cloud" },
-        { value: "colorfull", label: "colorfull" },
-        { value: "coral_reef", label: "coral_reef" },
-        { value: "departure", label: "departure" },
-        { value: "dry_wet", label: "dry_wet" },
-        { value: "emerald_dragon", label: "emerald_dragon" },
-        { value: "fire", label: "fire" },
-        { value: "forest", label: "forest" },
-        { value: "fuschia_7", label: "fuschia_7" },
-        { value: "hate_thursday", label: "hate_thursday" },
-        { value: "heat", label: "heat" },
-        { value: "hult_gr64", label: "hult_gr64" },
-        { value: "hult_gr65", label: "hult_gr65" },
-        { value: "ib_jul_01", label: "ib_jul_01" },
-        { value: "ib15", label: "ib15" },
-        { value: "landscape_33", label: "landscape_33" },
-        { value: "landscape_64", label: "landscape_64" },
-        { value: "lava", label: "lava" },
-        { value: "lava_2", label: "lava_2" },
-        { value: "magenta_evening", label: "magenta_evening" },
-        { value: "morn_coffee", label: "morn_coffee" },
-        { value: "ocean", label: "ocean" },
-        { value: "ocean_breeze", label: "ocean_breeze" },
-        { value: "ocean_breeze_036", label: "ocean_breeze_036" },
-        { value: "party", label: "party" },
-        { value: "pink_purple", label: "pink_purple" },
-        { value: "pinksplah_07", label: "pinksplah_07" },
-        { value: "pinksplash_08", label: "pinksplash_08" },
-        { value: "quagga", label: "quagga" },
-        { value: "rainbow", label: "rainbow" },
-        { value: "rainbowstripe", label: "rainbowstripe" },
-        { value: "raindowsherbet", label: "raindowsherbet" },
-        { value: "retro", label: "retro" },
-        { value: "rgi_15", label: "rgi_15" },
-        { value: "rivendell", label: "rivendell" },
-        { value: "sunrise", label: "sunrise" },
-        { value: "sunset", label: "sunset" },
-        { value: "vintage_01", label: "vintage_01" },
-        { value: "vintage_57", label: "vintage_57" },
+        { value: "analogous",                   label: "analogous" },
+        { value: "aurora_green",                label: "aurora_green" },
+        { value: "aurora_purple",               label: "aurora_purple" },
+        { value: "autumn_19",                   label: "autumn_19" },
+        { value: "bhw1_28",                     label: "bhw1_28" },
+        { value: "bhw2_49",                     label: "bhw2_49" },
+        { value: "black_blue_magenta_white",    label: "black_blue_magenta_white" },
+        { value: "black_magenta_red",           label: "black_magenta_red" },
+        { value: "black_red_maganta_yellow",    label: "black_red_maganta_yellow" },
+        { value: "black_white",                 label: "black_white" },
+        { value: "blue_cyan_yellow",            label: "blue_cyan_yellow" },
+        { value: "cloud",                       label: "cloud" },
+        { value: "colorfull",                   label: "colorfull" },
+        { value: "coral_reef",                  label: "coral_reef" },
+        { value: "departure",                   label: "departure" },
+        { value: "dry_wet",                     label: "dry_wet" },
+        { value: "emerald_dragon",              label: "emerald_dragon" },
+        { value: "fire",                        label: "fire" },
+        { value: "forest",                      label: "forest" },
+        { value: "fuschia_7",                   label: "fuschia_7" },
+        { value: "hate_thursday",               label: "hate_thursday" },
+        { value: "heat",                        label: "heat" },
+        { value: "hult_gr64",                   label: "hult_gr64" },
+        { value: "hult_gr65",                   label: "hult_gr65" },
+        { value: "ib_jul_01",                   label: "ib_jul_01" },
+        { value: "ib15",                        label: "ib15" },
+        { value: "landscape_33",                label: "landscape_33" },
+        { value: "landscape_64",                label: "landscape_64" },
+        { value: "lava",                        label: "lava" },
+        { value: "lava_2",                      label: "lava_2" },
+        { value: "magenta_evening",             label: "magenta_evening" },
+        { value: "morn_coffee",                 label: "morn_coffee" },
+        { value: "ocean",                       label: "ocean" },
+        { value: "ocean_breeze",                label: "ocean_breeze" },
+        { value: "ocean_breeze_036",            label: "ocean_breeze_036" },
+        { value: "party",                       label: "party" },
+        { value: "pink_purple",                 label: "pink_purple" },
+        { value: "pinksplah_07",                label: "pinksplah_07" },
+        { value: "pinksplash_08",               label: "pinksplash_08" },
+        { value: "quagga",                      label: "quagga" },
+        { value: "rainbow",                     label: "rainbow" },
+        { value: "rainbowstripe",               label: "rainbowstripe" },
+        { value: "raindowsherbet",              label: "raindowsherbet" },
+        { value: "retro",                       label: "retro" },
+        { value: "rgi_15",                      label: "rgi_15" },
+        { value: "rivendell",                   label: "rivendell" },
+        { value: "sunrise",                     label: "sunrise" },
+        { value: "sunset",                      label: "sunset" },
+        { value: "vintage_01",                  label: "vintage_01" },
+        { value: "vintage_57",                  label: "vintage_57" },
     ];
 
     function fillPaletteSelect(selectElement) {
@@ -352,22 +400,22 @@
         startButton.hidden = effect !== "SCROLLMESSAGE";
         const wordclockControls = document.getElementById("wordclockControls");
         if (wordclockControls) wordclockControls.style.display = effect === "WORDCLOCK" ? "flex" : "none";
-        scrollOptions.style.display = effect === "SCROLLMESSAGE" ? "flex" : "none";
-        rainbowControls.style.display = effect === "RAINBOW" ? "flex" : "none";
-        matrixControls.style.display = effect === "MATRIX_RAIN" ? "flex" : "none";
-        fireControls.style.display = effect === "FIRE" ? "flex" : "none";
-        wavesControls.style.display = effect === "WAVES" ? "flex" : "none";
-        plasmaControls.style.display = effect === "PLASMA" ? "flex" : "none";
-        snowControls.style.display = effect === "SNOW" ? "flex" : "none";
-        starsControls.style.display = effect === "STARS" ? "flex" : "none";
-        warpControls.style.display = effect === "WARP" ? "flex" : "none";
-        fwControls.style.display = effect === "FIREWORK" ? "flex" : "none";
-        auControls.style.display = effect === "AURORA" ? "flex" : "none";
-        confControls.style.display = effect === "CONFETTI" ? "flex" : "none";
-        snakeControls.style.display = effect === "SNAKE" ? "flex" : "none";
-        rippleControls.style.display = effect === "RIPPLES" ? "flex" : "none";
-        hourglassControls.style.display = effect === "HOURGLASS" ? "flex" : "none";
-        firefliesControls.style.display = effect === "FIREFLIES" ? "flex" : "none";
+        scrollOptions.style.display     = effect === "SCROLLMESSAGE"    ? "flex" : "none";
+        rainbowControls.style.display   = effect === "RAINBOW"          ? "flex" : "none";
+        matrixControls.style.display    = effect === "MATRIX_RAIN"      ? "flex" : "none";
+        fireControls.style.display      = effect === "FIRE"             ? "flex" : "none";
+        wavesControls.style.display     = effect === "WAVES"            ? "flex" : "none";
+        plasmaControls.style.display    = effect === "PLASMA"           ? "flex" : "none";
+        snowControls.style.display      = effect === "SNOW"             ? "flex" : "none";
+        starsControls.style.display     = effect === "STARS"            ? "flex" : "none";
+        warpControls.style.display      = effect === "WARP"             ? "flex" : "none";
+        fwControls.style.display        = effect === "FIREWORK"         ? "flex" : "none";
+        auControls.style.display        = effect === "AURORA"           ? "flex" : "none";
+        confControls.style.display      = effect === "CONFETTI"         ? "flex" : "none";
+        snakeControls.style.display     = effect === "SNAKE"            ? "flex" : "none";
+        rippleControls.style.display    = effect === "RIPPLES"          ? "flex" : "none";
+        hourglassControls.style.display = effect === "HOURGLASS"        ? "flex" : "none";
+        firefliesControls.style.display = effect === "FIREFLIES"        ? "flex" : "none";
     }
 
     // ===========================
@@ -430,11 +478,6 @@
     });
     brightnessClockSlider.addEventListener("change", () => queueClockSettings(true));
     
-    // Alleen wanneer op start gedrukt wordt en niet bij iedere letter.
-    //scrollText.addEventListener("input", () => {
-    //    if (effectData) effectData.scrtext = scrollText.value;
-    //    wsSendText(`scrtext:${encodeURIComponent(scrollText.value)}`);
-    //});
     function liveSlider(slider, valueElement, minimum, maximum, livePrefix, savePrefix, label) {
         let timer;
         let pending;
@@ -594,11 +637,11 @@
             }
         };
     }
-    const wavePaletteControl = paletteControl(wavePalette, "wavepalette");
-    const plasmaPaletteControl = paletteControl(plasmaPalette, "plasmapalette");
-    const warpPaletteControl = paletteControl(warpPalette, "warppalette");
-    const warpModeControl = paletteControl(warpMode, "warpmode", "Warpmodus");
-    const warpDirectionControl = paletteControl(warpDirectionSlider, "warpdir", "Draairichting");
+    const wavePaletteControl    = paletteControl(wavePalette, "wavepalette");
+    const plasmaPaletteControl  = paletteControl(plasmaPalette, "plasmapalette");
+    const warpPaletteControl    = paletteControl(warpPalette, "warppalette");
+    const warpModeControl       = paletteControl(warpMode, "warpmode", "Warpmodus");
+    const warpDirectionControl  = paletteControl(warpDirectionSlider, "warpdir", "Draairichting");
 
     const snowSpeedControl = liveSlider(snowSpeedSlider, snowSpeedValue, 1, 10,
         "snowspeedlive", "snowspeedcfg", "Sneeuwsnelheid");
