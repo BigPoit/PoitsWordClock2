@@ -35,6 +35,7 @@
     const HETISynSlider             = document.getElementById("HETIS-yn");
     const brightnessClockSlider     = document.getElementById("brightness-clock");
     const brightnessClockValue      = document.getElementById("brightness-clock-value");
+    const clockTransition           = document.getElementById("clock-transition");
 
     const scrollOptions             = document.getElementById("scroll-options");
     const scrollText                = document.getElementById("scroll-text");
@@ -472,6 +473,14 @@
     }
 
     HETISynSlider.addEventListener("change", () => queueClockSettings(true));
+    clockTransition.addEventListener("change", () => {
+        if (wsEffect && wsEffect.readyState === WebSocket.OPEN) {
+            wsSendText(`clockmode:${clockTransition.value}`);
+            connectionStatus.textContent = "Woordklokovergang opslaan...";
+        } else {
+            connectionStatus.textContent = "Geen verbinding: overgang niet opgeslagen.";
+        }
+    });
     brightnessClockSlider.addEventListener("input", () => {
         brightnessClockValue.textContent = brightnessClockSlider.value;
         queueClockSettings(false);
@@ -1505,6 +1514,11 @@
                 rippleControlsLive.some(control => control.receive(msg)) ||
                 hourglassControlsLive.some(control => control.receive(msg)) ||
                 flyControlsLive.some(control => control.receive(msg)))) return;
+            if (typeof msg === "string" && msg.startsWith("clockmode:")) {
+                clockTransition.value = msg.slice(10);
+                connectionStatus.textContent = "Verbonden; woordklokovergang geladen.";
+                return;
+            }
             if (typeof msg === "string" && (msg.startsWith("clockopts:") || msg.startsWith("clocklive:"))) {
                 const saved = msg.startsWith("clockopts:");
                 const received = msg.slice(10);
