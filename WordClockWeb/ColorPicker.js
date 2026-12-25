@@ -241,6 +241,7 @@
     scrollText.disabled                 = false;
     HETISynSlider.disabled              = false;
     brightnessClockSlider.disabled      = false;
+    clockTransition.disabled            = false;
     scrollDuration.disabled             = false;
     scrollSpeedSlider.disabled          = false;
     scrollBrightnessSlider.disabled     = false;
