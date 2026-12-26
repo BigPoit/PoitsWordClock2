@@ -36,6 +36,7 @@
     const brightnessClockSlider     = document.getElementById("brightness-clock");
     const brightnessClockValue      = document.getElementById("brightness-clock-value");
     const clockTransition           = document.getElementById("clock-transition");
+    const clockColor                = document.getElementById("clock-color");
     const clockPalette              = document.getElementById("clock-palette");
 
     const scrollOptions             = document.getElementById("scroll-options");
@@ -649,6 +650,7 @@
             }
         };
     }
+    const clockColorControl     = paletteControl(clockColor, "clockcolor", "Woordklokkleur");
     const clockPaletteControl   = paletteControl(clockPalette, "clockpalette", "Woordklokpalet");
     const wavePaletteControl    = paletteControl(wavePalette, "wavepalette");
     const plasmaPaletteControl  = paletteControl(plasmaPalette, "plasmapalette");
@@ -1143,6 +1145,8 @@
             hourglassControlsLive.forEach(control => control.reset());
             flyControlsLive.forEach(control => control.reset());
             clockPaletteControl.reset();
+            clockColorControl.reset();
+            clockColor.disabled = true;
             clockPalette.disabled = true;
             flyPaletteControl.reset();
             ripplePaletteControl.reset();
@@ -1170,7 +1174,8 @@
         wsEffect.onmessage = (event) => {
             const msg = event.data;
             if (typeof msg === "string" && msg.startsWith("ERROR ")) {
-                const refreshClock = clockPaletteControl.hasPending() || msg.includes("woordklokovergang");
+                const refreshClock = clockPaletteControl.hasPending() || clockColorControl.hasPending() ||
+                    msg.toLowerCase().includes("woordklokovergang");
                 const refreshWavePalette = wavePaletteControl.hasPending();
                 const refreshPlasmaPalette = plasmaPaletteControl.hasPending();
                 const refreshWarp = warpPaletteControl.hasPending() || warpModeControl.hasPending() ||
@@ -1205,6 +1210,7 @@
                 hourglassControlsLive.forEach(control => control.reset());
                 flyControlsLive.forEach(control => control.reset());
                 clockPaletteControl.reset();
+                clockColorControl.reset();
                 flyPaletteControl.reset();
                 ripplePaletteControl.reset();
                 auroraPaletteControl.reset();
@@ -1501,6 +1507,12 @@
                 return;
             }
             if (typeof msg === "string" && msg.startsWith("snakedir:")) return;
+            if (typeof msg === "string" && msg.startsWith("clockcolor:")) {
+                clockColorControl.receive(msg);
+                clockColor.disabled = false;
+                clockPalette.disabled = clockColor.value !== "1";
+                return;
+            }
             if (typeof msg === "string" && (clockPaletteControl.receive(msg) || wavePaletteControl.receive(msg) ||
                 plasmaPaletteControl.receive(msg) || warpPaletteControl.receive(msg) ||
                 warpModeControl.receive(msg) || warpDirectionControl.receive(msg) ||
@@ -1525,7 +1537,6 @@
                 flyControlsLive.some(control => control.receive(msg)))) return;
             if (typeof msg === "string" && msg.startsWith("clockmode:")) {
                 clockTransition.value = msg.slice(10);
-                clockPalette.disabled = clockTransition.value !== "6";
                 connectionStatus.textContent = "Verbonden; woordklokovergang geladen.";
                 return;
             }
