@@ -38,6 +38,8 @@
     const clockTransition           = document.getElementById("clock-transition");
     const clockColor                = document.getElementById("clock-color");
     const clockPalette              = document.getElementById("clock-palette");
+    const clockPaletteSpeed         = document.getElementById("clock-palette-speed");
+    const clockPaletteSpeedValue    = document.getElementById("clock-palette-speed-value");
 
     const scrollOptions             = document.getElementById("scroll-options");
     const scrollText                = document.getElementById("scroll-text");
@@ -571,6 +573,8 @@
         };
     }
 
+    const clockPaletteSpeedControl = liveSlider(clockPaletteSpeed, clockPaletteSpeedValue, 1, 10,
+        "clockpalspeedlive", "clockpalspeedcfg", "Woordklokpaletsnelheid");
     const speedControl = liveSlider(scrollSpeedSlider, scrollSpeedValue, 1, 100,
         "speedlive", "speedcfg", "Scrollsnelheid");
     const brightnessControl = liveSlider(scrollBrightnessSlider, scrollBrightnessValue, 0, 255,
@@ -1146,8 +1150,10 @@
             flyControlsLive.forEach(control => control.reset());
             clockPaletteControl.reset();
             clockColorControl.reset();
+            clockPaletteSpeedControl.reset();
             clockColor.disabled = true;
             clockPalette.disabled = true;
+            clockPaletteSpeed.disabled = true;
             flyPaletteControl.reset();
             ripplePaletteControl.reset();
             auroraPaletteControl.reset();
@@ -1175,6 +1181,7 @@
             const msg = event.data;
             if (typeof msg === "string" && msg.startsWith("ERROR ")) {
                 const refreshClock = clockPaletteControl.hasPending() || clockColorControl.hasPending() ||
+                    clockPaletteSpeedControl.hasPending() ||
                     msg.toLowerCase().includes("woordklokovergang");
                 const refreshWavePalette = wavePaletteControl.hasPending();
                 const refreshPlasmaPalette = plasmaPaletteControl.hasPending();
@@ -1211,6 +1218,7 @@
                 flyControlsLive.forEach(control => control.reset());
                 clockPaletteControl.reset();
                 clockColorControl.reset();
+                clockPaletteSpeedControl.reset();
                 flyPaletteControl.reset();
                 ripplePaletteControl.reset();
                 auroraPaletteControl.reset();
@@ -1511,6 +1519,7 @@
                 clockColorControl.receive(msg);
                 clockColor.disabled = false;
                 clockPalette.disabled = clockColor.value !== "1";
+                clockPaletteSpeed.disabled = clockColor.value !== "1";
                 return;
             }
             if (typeof msg === "string" && (clockPaletteControl.receive(msg) || wavePaletteControl.receive(msg) ||
@@ -1518,7 +1527,8 @@
                 warpModeControl.receive(msg) || warpDirectionControl.receive(msg) ||
                 auroraPaletteControl.receive(msg) || ripplePaletteControl.receive(msg) ||
                 flyPaletteControl.receive(msg))) return;
-            if (typeof msg === "string" && (speedControl.receive(msg) || brightnessControl.receive(msg) ||
+            if (typeof msg === "string" && (clockPaletteSpeedControl.receive(msg) ||
+                speedControl.receive(msg) || brightnessControl.receive(msg) ||
                 rainbowSpeedControl.receive(msg) || rainbowBrightnessControl.receive(msg) ||
                 matrixSpeedControl.receive(msg) || matrixBrightnessControl.receive(msg) ||
                 matrixTrailControl.receive(msg) || fireSpeedControl.receive(msg) ||
