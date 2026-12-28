@@ -16,14 +16,40 @@ h1 {
     font-size: clamp(1.5rem, 4vw, 2.5rem);
 }
 
+#effect-page {
+    width: 100%;
+}
+
+#picker-page {
+    width: 90%;
+    max-width: 500px;
+    box-sizing: border-box;
+    padding: 20px;
+    background: #222;
+    border-radius: 8px;
+    text-align: center;
+}
+
+#connection-status {
+    max-width: 90%;
+    padding: 8px;
+    background: #222;
+    border-radius: 5px;
+}
+
 #picker {
     margin: 0 auto;
-    min-width: 300px;
+}
+
+#picker .IroColorPicker {
+    width: fit-content;
+    margin: 0 auto;
 }
 
 #ota-controls {
     width: 90%;
     max-width: 500px;
+    margin: 0 auto;
 }
 
 #effect-wrapper {

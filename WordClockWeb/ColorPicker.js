@@ -324,6 +324,8 @@
         flyCount, 
         flyBrightness].forEach(control => { control.disabled = false; });
     
+    document.getElementById("clock-choose-color").disabled = false;
+    document.getElementById("scroll-choose-color").disabled = false;
     startButton.disabled = false;
 
     // ===========================
@@ -655,6 +657,12 @@
         };
     }
     const clockColorControl     = paletteControl(clockColor, "clockcolor", "Woordklokkleur");
+    const clockChooseColor = document.getElementById("clock-choose-color");
+    function updateClockColorButton() {
+        clockChooseColor.hidden = clockColor.value !== "0";
+    }
+    clockColor.addEventListener("change", updateClockColorButton);
+    updateClockColorButton();
     const clockPaletteControl   = paletteControl(clockPalette, "clockpalette", "Woordklokpalet");
     const wavePaletteControl    = paletteControl(wavePalette, "wavepalette");
     const plasmaPaletteControl  = paletteControl(plasmaPalette, "plasmapalette");
@@ -1020,7 +1028,9 @@
     // Color picker
     // ===========================
     const MAX_SIZE = 500;
-    const size = Math.min(window.innerWidth, window.innerHeight, MAX_SIZE) * 0.8;
+    const pickerSize = () => Math.max(1, Math.min(document.documentElement.clientWidth * 0.9 - 40,
+        window.innerHeight * 0.8, MAX_SIZE * 0.8));
+    const size = pickerSize();
 
     const colorPicker = new iro.ColorPicker("#picker", {
         width: size,
@@ -1039,6 +1049,39 @@
     let latestColor;
     let pendingColorPersist = false;
     let colorInFlightPersist = false;
+    let pickerBackground = "";
+
+    function showPage() {
+        const pickingColor = window.location.hash === "#kleurkiezer";
+        document.getElementById("effect-page").hidden = pickingColor;
+        document.getElementById("picker-page").hidden = !pickingColor;
+        document.body.style.backgroundColor = pickingColor ? pickerBackground : "";
+    }
+
+    function openColorPicker() {
+        history.pushState({ colorPicker: true }, "", "#kleurkiezer");
+        showPage();
+        window.scrollTo(0, 0);
+    }
+
+    clockChooseColor.addEventListener("click", openColorPicker);
+    document.getElementById("scroll-choose-color").addEventListener("click", openColorPicker);
+    document.getElementById("back-to-effects").addEventListener("click", () => {
+        if (history.state && history.state.colorPicker) {
+            history.back();
+        } else {
+            history.replaceState(null, "", window.location.pathname + window.location.search);
+            showPage();
+        }
+    });
+    window.addEventListener("popstate", showPage);
+    window.addEventListener("hashchange", showPage);
+    showPage();
+
+    function setPickerBackground(color) {
+        pickerBackground = color;
+        if (window.location.hash === "#kleurkiezer") document.body.style.backgroundColor = color;
+    }
 
     function sendPendingColor() {
         if (colorInFlight !== undefined || pendingColor === undefined) return;
@@ -1069,13 +1112,12 @@
     }
 
     window.addEventListener("resize", () => {
-        const newSize = Math.min(window.innerWidth, window.innerHeight, MAX_SIZE) * 0.8;
-        colorPicker.resize(newSize);
+        colorPicker.resize(pickerSize());
     });
 
     colorPicker.on("color:change", function (color) {
         const { r, g, b } = color.rgb;
-        document.body.style.backgroundColor = `rgb(${r}, ${g}, ${b})`;
+        setPickerBackground(`rgb(${r}, ${g}, ${b})`);
         if (applyingServerColor) return;
         pendingColor = `${r},${g},${b}`;
         latestColor = pendingColor;
@@ -1520,6 +1562,7 @@
                 clockColor.disabled = false;
                 clockPalette.disabled = clockColor.value !== "1";
                 clockPaletteSpeed.disabled = clockColor.value !== "1";
+                updateClockColorButton();
                 return;
             }
             if (typeof msg === "string" && (clockPaletteControl.receive(msg) || wavePaletteControl.receive(msg) ||
@@ -1609,8 +1652,7 @@
                         b: data.color_b
                     };
                     applyingServerColor = false;
-                    document.body.style.backgroundColor =
-                        `rgb(${data.color_r}, ${data.color_g}, ${data.color_b})`;
+                    setPickerBackground(`rgb(${data.color_r}, ${data.color_g}, ${data.color_b})`);
                     connectionStatus.textContent = saved ? "Verbonden; kleur opgeslagen." :
                         "Kleur live aangepast; nog niet opgeslagen.";
                 }

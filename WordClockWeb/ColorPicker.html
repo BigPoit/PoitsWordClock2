@@ -10,10 +10,9 @@
     <script src="ColorPicker.js"></script>
 </head>
 <body>
-    <h1>kies een kleur</h1>
-    <div id="picker"></div>
-    <p>Kleur wordt tijdens bewegen live getoond en bij loslaten opgeslagen.</p>
     <p id="connection-status" role="status">Verbinding maken...</p>
+    <main id="effect-page">
+    <h1>Poits Word Clock</h1>
     <div id="ota-controls">
         <p id="ota-app-status" role="status">App: updatecontrole voorbereiden...</p>
         <p id="ota-web-status" role="status">Webbestanden: updatecontrole voorbereiden...</p>
@@ -138,6 +137,7 @@
                 <option value="0">Effen</option>
                 <option value="1">Palette</option>
             </select>
+            <button id="clock-choose-color" type="button">Kies een kleur</button>
             <label for="clock-palette">kleurpalet:</label>
             <select id="clock-palette" disabled></select>
             <div class="slider-row">
@@ -162,6 +162,7 @@
         </div>
 
         <div id="scroll-options" class="wrapper">
+            <button id="scroll-choose-color" type="button">Kies een kleur</button>
             <label for="scroll-text">bericht:</label>
             <input type="text" id="scroll-text" placeholder="typ je bericht hier" />
             <label for="scroll-duration">aantal keer (0 = oneindig, maximaal 255):</label>
@@ -527,6 +528,13 @@
         </div>
 
         <button id="start-effect">start effect</button>
-    </div> 
+    </div>
+    </main>
+    <main id="picker-page" hidden>
+        <h1>Kies een kleur</h1>
+        <div id="picker"></div>
+        <p>Kleur wordt tijdens bewegen live getoond en bij loslaten opgeslagen.</p>
+        <button id="back-to-effects" type="button">Terug naar effecten</button>
+    </main>
 </body>
 </html>
