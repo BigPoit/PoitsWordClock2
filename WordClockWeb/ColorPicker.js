@@ -658,11 +658,13 @@
     }
     const clockColorControl     = paletteControl(clockColor, "clockcolor", "Woordklokkleur");
     const clockChooseColor = document.getElementById("clock-choose-color");
-    function updateClockColorButton() {
+    const clockPaletteOptions = document.getElementById("clock-palette-options");
+    function updateClockColorControls() {
         clockChooseColor.hidden = clockColor.value !== "0";
+        clockPaletteOptions.hidden = clockColor.value !== "1";
     }
-    clockColor.addEventListener("change", updateClockColorButton);
-    updateClockColorButton();
+    clockColor.addEventListener("change", updateClockColorControls);
+    updateClockColorControls();
     const clockPaletteControl   = paletteControl(clockPalette, "clockpalette", "Woordklokpalet");
     const wavePaletteControl    = paletteControl(wavePalette, "wavepalette");
     const plasmaPaletteControl  = paletteControl(plasmaPalette, "plasmapalette");
@@ -1562,7 +1564,7 @@
                 clockColor.disabled = false;
                 clockPalette.disabled = clockColor.value !== "1";
                 clockPaletteSpeed.disabled = clockColor.value !== "1";
-                updateClockColorButton();
+                updateClockColorControls();
                 return;
             }
             if (typeof msg === "string" && (clockPaletteControl.receive(msg) || wavePaletteControl.receive(msg) ||

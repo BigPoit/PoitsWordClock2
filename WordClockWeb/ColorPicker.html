@@ -138,13 +138,15 @@
                 <option value="1">Palette</option>
             </select>
             <button id="clock-choose-color" type="button">Kies een kleur</button>
-            <label for="clock-palette">kleurpalet:</label>
-            <select id="clock-palette" disabled></select>
-            <div class="slider-row">
-                <label for="clock-palette-speed">paletsnelheid (1-10):</label>
-                <span id="clock-palette-speed-value">5</span>
+            <div id="clock-palette-options" hidden>
+                <label for="clock-palette">kleurpalet:</label>
+                <select id="clock-palette" disabled></select>
+                <div class="slider-row">
+                    <label for="clock-palette-speed">paletsnelheid (1-10):</label>
+                    <span id="clock-palette-speed-value">5</span>
+                </div>
+                <input type="range" id="clock-palette-speed" min="1" max="10" value="5" disabled />
             </div>
-            <input type="range" id="clock-palette-speed" min="1" max="10" value="5" disabled />
             <!-- toon "HET IS" ja/nee -->
             <div class="slider-row">
                 <label for="HETIS-yn">toon HET IS:</label>
@@ -533,6 +535,7 @@
     <main id="picker-page" hidden>
         <h1>Kies een kleur</h1>
         <div id="picker"></div>
+        <p>Deze kleur wordt gebruikt voor WordClock (Effen) en Scroll.</p>
         <p>Kleur wordt tijdens bewegen live getoond en bij loslaten opgeslagen.</p>
         <button id="back-to-effects" type="button">Terug naar effecten</button>
     </main>
