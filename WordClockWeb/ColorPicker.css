@@ -31,11 +31,26 @@ h1 {
 }
 
 #connection-indicator,
-#connection-status {
+#status-error {
     max-width: 90%;
     padding: 8px;
     background: #222;
     border-radius: 5px;
+}
+
+#status-error:not([hidden]) {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    box-sizing: border-box;
+    overflow-wrap: anywhere;
+    border: 1px solid #ff6363;
+    margin: 12px 0;
+}
+
+#dismiss-status {
+    width: auto;
+    margin: 0;
 }
 
 #connection-indicator {

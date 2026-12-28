@@ -17,7 +17,7 @@
         if (wsEffect && wsEffect.readyState === WebSocket.OPEN) {
             wsEffect.send(text);
         } else {
-            console.warn("WebSocket not connected, cannot send:", text);
+            setStatus("Geen verbinding: opdracht niet verzonden.", true);
         }
     }
 
@@ -25,7 +25,7 @@
         if (wsEffect && wsEffect.readyState === WebSocket.OPEN) {
             wsEffect.send(JSON.stringify(payload));
         } else {
-            console.error("WebSocket not connected, cannot send JSON:", payload);
+            setStatus("Geen verbinding: opdracht niet verzonden.", true);
         }
     }
 
@@ -208,6 +208,23 @@
     const effectSelect              = document.getElementById("effect");
     const startButton               = document.getElementById("start-effect");
     const connectionStatus          = document.getElementById("connection-status");
+    const statusError               = document.getElementById("status-error");
+    let connectionErrorShown = false;
+    function clearStatusError() {
+        statusError.hidden = true;
+        connectionErrorShown = false;
+    }
+    function setStatus(message, isError = false, connectionError = false) {
+        if (isError) {
+            console.error(message);
+            connectionStatus.textContent = message;
+            connectionErrorShown = connectionError;
+            statusError.hidden = false;
+        } else {
+            console.log(message);
+        }
+    }
+    document.getElementById("dismiss-status").addEventListener("click", clearStatusError);
     const connectionIndicator       = document.getElementById("connection-indicator");
     const connectionLabel           = document.getElementById("connection-label");
     const otaSummary                = document.getElementById("ota-summary");
@@ -454,7 +471,7 @@
         clockTimer = undefined;
         if (!wsEffect || wsEffect.readyState !== WebSocket.OPEN) {
             pendingClock = undefined;
-            connectionStatus.textContent = "Geen verbinding: woordklokinstellingen niet opgeslagen.";
+            setStatus("Geen verbinding: woordklokinstellingen niet opgeslagen.", true);
             return;
         }
         clockInFlight = pendingClock;
@@ -462,7 +479,7 @@
         pendingClock = undefined;
         clockImmediate = false;
         lastClockSend = performance.now();
-        connectionStatus.textContent = clockInFlightPersist ? "Woordklokinstellingen opslaan..." : "Woordklok live aanpassen...";
+        setStatus(clockInFlightPersist ? "Woordklokinstellingen opslaan..." : "Woordklok live aanpassen...");
         wsSendText(`${clockInFlightPersist ? "clockcfg" : "clocklive"}:${clockInFlight}`);
     }
 
@@ -473,13 +490,13 @@
         }
         const brightness = Number(brightnessClockSlider.value);
         if (!Number.isInteger(brightness) || brightness < 0 || brightness > 255) {
-            connectionStatus.textContent = "Helderheid moet 0-255 zijn.";
+            setStatus("Helderheid moet 0-255 zijn.", true);
             return;
         }
         pendingClock = `${HETISynSlider.checked ? 1 : 0},${brightness}`;
         clockImmediate = immediate;
         pendingClockPersist = immediate;
-        connectionStatus.textContent = "Woordklokinstellingen nog niet opgeslagen...";
+        setStatus("Woordklokinstellingen nog niet opgeslagen...");
         sendPendingClock();
     }
 
@@ -487,9 +504,9 @@
     clockTransition.addEventListener("change", () => {
         if (wsEffect && wsEffect.readyState === WebSocket.OPEN) {
             wsSendText(`clockmode:${clockTransition.value}`);
-            connectionStatus.textContent = "Woordklokovergang opslaan...";
+            setStatus("Woordklokovergang opslaan...");
         } else {
-            connectionStatus.textContent = "Geen verbinding: overgang niet opgeslagen.";
+            setStatus("Geen verbinding: overgang niet opgeslagen.", true);
         }
     });
     brightnessClockSlider.addEventListener("input", () => {
@@ -520,13 +537,13 @@
             timer = undefined;
             if (!wsEffect || wsEffect.readyState !== WebSocket.OPEN) {
                 pending = undefined;
-                connectionStatus.textContent = `Geen verbinding: ${label} niet opgeslagen.`;
+                setStatus(`Geen verbinding: ${label} niet opgeslagen.`, true);
                 return;
             }
             inFlight = pending;
             pending = undefined;
             lastSend = performance.now();
-            connectionStatus.textContent = `${label} ${inFlight.persist ? "opslaan" : "live aanpassen"}...`;
+            setStatus(`${label} ${inFlight.persist ? "opslaan" : "live aanpassen"}...`);
             wsSendText(`${inFlight.persist ? savePrefix : livePrefix}:${inFlight.value}`);
         }
 
@@ -537,7 +554,7 @@
             }
             const value = Number(slider.value);
             if (!Number.isInteger(value) || value < minimum || value > maximum) {
-                connectionStatus.textContent = `${label} moet ${minimum}-${maximum} zijn.`;
+                setStatus(`${label} moet ${minimum}-${maximum} zijn.`, true);
                 return;
             }
             pending = {value, persist};
@@ -572,7 +589,7 @@
                 }
                 slider.value = String(value);
                 valueElement.textContent = String(value);
-                connectionStatus.textContent = `${label} ${saved ? "opgeslagen" : "live aangepast; nog niet opgeslagen"}.`;
+                setStatus(`${label} ${saved ? "opgeslagen" : "live aangepast; nog niet opgeslagen"}.`);
                 return true;
             }
         };
@@ -630,12 +647,12 @@
             if (inFlight !== undefined || pending === undefined) return;
             if (!wsEffect || wsEffect.readyState !== WebSocket.OPEN) {
                 pending = undefined;
-                connectionStatus.textContent = `Geen verbinding: ${label.toLowerCase()} niet opgeslagen.`;
+                setStatus(`Geen verbinding: ${label.toLowerCase()} niet opgeslagen.`, true);
                 return;
             }
             inFlight = pending;
             pending = undefined;
-            connectionStatus.textContent = `${label} opslaan...`;
+            setStatus(`${label} opslaan...`);
             wsSendText(`${prefix}:${inFlight}`);
         }
         select.addEventListener("change", () => {
@@ -653,7 +670,7 @@
                 if (pending !== undefined) sendPending();
                 else {
                     select.value = palette;
-                    connectionStatus.textContent = `${label} opgeslagen.`;
+                    setStatus(`${label} opgeslagen.`);
                 }
                 return true;
             }
@@ -771,7 +788,7 @@
         toggleControls(effect);
         if (Array.from(this.options).some(option => option.value === effect && !option.disabled)) {
             if (!wsEffect || wsEffect.readyState !== WebSocket.OPEN) {
-                connectionStatus.textContent = "Geen verbinding: effect niet gestart.";
+                setStatus("Geen verbinding: effect niet gestart.", true);
             } else {
                 wsSendText(`effect:${effect}`);
             }
@@ -918,21 +935,21 @@
         if (effect !== "SCROLLMESSAGE") return;
         if (effect === "SCROLLMESSAGE") {
             if (!scrollText.value || new TextEncoder().encode(scrollText.value).length > 118) {
-                connectionStatus.textContent = "Bericht moet 1 tot 118 UTF-8 bytes bevatten.";
+                setStatus("Bericht moet 1 tot 118 UTF-8 bytes bevatten.", true);
                 return;
             }
             const duration = Number(scrollDuration.value);
             const speed = Number(scrollSpeedSlider.value);
             if (scrollDuration.value === "" || !Number.isInteger(duration) || duration < 0 || duration > 255 ||
                 !Number.isInteger(speed) || speed < 1 || speed > 100) {
-                connectionStatus.textContent = "Aantal keer moet 0-255 zijn en snelheid 1-100.";
+                setStatus("Aantal keer moet 0-255 zijn en snelheid 1-100.", true);
                 return;
             }
             if (!wsEffect || wsEffect.readyState !== WebSocket.OPEN) {
-                connectionStatus.textContent = "Geen verbinding: bericht niet opgeslagen.";
+                setStatus("Geen verbinding: bericht niet opgeslagen.", true);
                 return;
             }
-            connectionStatus.textContent = "Bericht opslaan...";
+            setStatus("Bericht opslaan...");
             wsSendText(`scrollcfg:${duration},${speed},${scrollText.value}`);
             return;
         }
@@ -1104,7 +1121,7 @@
         colorTimer = undefined;
         if (!wsEffect || wsEffect.readyState !== WebSocket.OPEN) {
             pendingColor = undefined;
-            connectionStatus.textContent = "Geen verbinding: kleur niet opgeslagen.";
+            setStatus("Geen verbinding: kleur niet opgeslagen.", true);
             return;
         }
         colorInFlight = pendingColor;
@@ -1112,7 +1129,7 @@
         pendingColor = undefined;
         colorImmediate = false;
         lastColorSend = performance.now();
-        connectionStatus.textContent = colorInFlightPersist ? "Kleur opslaan..." : "Kleur live aanpassen...";
+        setStatus(colorInFlightPersist ? "Kleur opslaan..." : "Kleur live aanpassen...");
         wsSendText(`${colorInFlightPersist ? "color" : "colorlive"}:${colorInFlight}`);
     }
 
@@ -1128,7 +1145,7 @@
         latestColor = pendingColor;
         pendingColorPersist = false;
         colorImmediate = false;
-        connectionStatus.textContent = "Kleur nog niet opgeslagen...";
+        setStatus("Kleur nog niet opgeslagen...");
         sendPendingColor();
     });
 
@@ -1155,7 +1172,8 @@
             console.log("WebSocket connected");
             connectionIndicator.dataset.state = "connected";
             connectionLabel.textContent = "Verbonden";
-            connectionStatus.textContent = "Verbonden; kleur ophalen...";
+            if (connectionErrorShown) clearStatusError();
+            setStatus("Kleur ophalen...");
             try { wsEffect.send("getstate"); } catch (e) { }
             effectTimer = setInterval(() => {
                 if (wsEffect.readyState === WebSocket.OPEN) {
@@ -1222,7 +1240,7 @@
             colorInFlight = undefined;
             latestColor = undefined;
             lastColorSend = -Infinity;
-            connectionStatus.textContent = "Verbinding verbroken; opnieuw verbinden...";
+            setStatus("Verbinding verbroken; opnieuw verbinden...", true, true);
             snakeStatus.textContent = "Verbinding verbroken.";
             otaStart.disabled = true;
             otaSummary.textContent = "Updates";
@@ -1289,8 +1307,7 @@
                 clockTimer = undefined;
                 pendingClock = undefined;
                 clockInFlight = undefined;
-                connectionStatus.textContent = msg;
-                console.error("WebSocket:", msg);
+                setStatus(msg, true);
                 if (refreshClock) wsSendText("getstate");
                 if (refreshWavePalette) wsSendText("getwaves");
                 if (refreshPlasmaPalette) wsSendText("getplasma");
@@ -1605,7 +1622,7 @@
                 flyControlsLive.some(control => control.receive(msg)))) return;
             if (typeof msg === "string" && msg.startsWith("clockmode:")) {
                 clockTransition.value = msg.slice(10);
-                connectionStatus.textContent = "Verbonden; woordklokovergang geladen.";
+                setStatus("Woordklokovergang geladen.");
                 return;
             }
             if (typeof msg === "string" && (msg.startsWith("clockopts:") || msg.startsWith("clocklive:"))) {
@@ -1627,13 +1644,13 @@
                 HETISynSlider.checked = hetIs === "1";
                 brightnessClockSlider.value = brightness;
                 brightnessClockValue.textContent = brightness;
-                connectionStatus.textContent = saved ? "Verbonden; woordklokinstellingen opgeslagen." :
-                    "Woordklok live aangepast; nog niet opgeslagen.";
+                setStatus(saved ? "Woordklokinstellingen opgeslagen." :
+                    "Woordklok live aangepast; nog niet opgeslagen.");
                 return;
             }
             if (typeof msg === "string" && msg.startsWith("scroll:")) {
                 scrollText.value = msg.slice(7);
-                connectionStatus.textContent = "Verbonden; bericht opgeslagen.";
+                setStatus("Bericht opgeslagen.");
                 return;
             }
 
@@ -1668,8 +1685,8 @@
                     };
                     applyingServerColor = false;
                     setPickerBackground(`rgb(${data.color_r}, ${data.color_g}, ${data.color_b})`);
-                    connectionStatus.textContent = saved ? "Verbonden; kleur opgeslagen." :
-                        "Kleur live aangepast; nog niet opgeslagen.";
+                    setStatus(saved ? "Kleur opgeslagen." :
+                        "Kleur live aangepast; nog niet opgeslagen.");
                 }
             } catch (e) {
                 console.log("Server message:", msg);
