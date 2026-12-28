@@ -30,11 +30,33 @@ h1 {
     text-align: center;
 }
 
+#connection-indicator,
 #connection-status {
     max-width: 90%;
     padding: 8px;
     background: #222;
     border-radius: 5px;
+}
+
+#connection-indicator {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.connection-dot {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: #ffbf47;
+}
+
+#connection-indicator[data-state="connected"] .connection-dot {
+    background: #4cdb80;
+}
+
+#connection-indicator[data-state="disconnected"] .connection-dot {
+    background: #ff6363;
 }
 
 #picker {
@@ -49,7 +71,17 @@ h1 {
 #ota-controls {
     width: 90%;
     max-width: 500px;
-    margin: 0 auto;
+    box-sizing: border-box;
+    margin: 30px auto;
+    padding: 12px;
+    background: #222;
+    border: 1px solid #555;
+    border-radius: 5px;
+}
+
+#ota-summary {
+    cursor: pointer;
+    font-weight: bold;
 }
 
 #effect-wrapper {

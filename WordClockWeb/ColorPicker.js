@@ -208,6 +208,9 @@
     const effectSelect              = document.getElementById("effect");
     const startButton               = document.getElementById("start-effect");
     const connectionStatus          = document.getElementById("connection-status");
+    const connectionIndicator       = document.getElementById("connection-indicator");
+    const connectionLabel           = document.getElementById("connection-label");
+    const otaSummary                = document.getElementById("ota-summary");
     const otaAppStatus              = document.getElementById("ota-app-status");
     const otaWebStatus              = document.getElementById("ota-web-status");
     const otaStart                  = document.getElementById("ota-start");
@@ -1143,11 +1146,15 @@
     // WebSocket setup
     // ===========================
     function connectEffect() {
+        connectionIndicator.dataset.state = "connecting";
+        connectionLabel.textContent = "Verbinding maken...";
         wsEffect = new WebSocket("ws://" + window.location.host + "/effect");
         let effectTimer, snakeTimer;
 
         wsEffect.onopen = () => {
             console.log("WebSocket connected");
+            connectionIndicator.dataset.state = "connected";
+            connectionLabel.textContent = "Verbonden";
             connectionStatus.textContent = "Verbonden; kleur ophalen...";
             try { wsEffect.send("getstate"); } catch (e) { }
             effectTimer = setInterval(() => {
@@ -1164,6 +1171,8 @@
 
         wsEffect.onclose = () => {
             console.log("WebSocket disconnected");
+            connectionIndicator.dataset.state = "disconnected";
+            connectionLabel.textContent = "Niet verbonden";
             clearTimeout(colorTimer);
             clearTimeout(clockTimer);
             clockTimer = undefined;
@@ -1216,6 +1225,7 @@
             connectionStatus.textContent = "Verbinding verbroken; opnieuw verbinden...";
             snakeStatus.textContent = "Verbinding verbroken.";
             otaStart.disabled = true;
+            otaSummary.textContent = "Updates";
             otaAppStatus.textContent = "App: verbinding verbroken.";
             otaWebStatus.textContent = "Webbestanden: verbinding verbroken.";
             setTimeout(connectEffect, 3000);
@@ -1297,6 +1307,9 @@
             if (typeof msg === "string" && msg.startsWith("otastatus:")) {
                 const [state, firmware, web, installed, available, error] = msg.slice(10).split(",");
                 const hasUpdate = firmware === "1" || web === "1";
+                otaSummary.textContent = state === "ready" && hasUpdate ? "Updates beschikbaar" :
+                    state === "updating" ? "Update wordt geïnstalleerd" :
+                    state === "error" ? "Updatecontrole mislukt" : "Updates";
                 otaStart.hidden = !(state === "ready" && hasUpdate);
                 otaStart.disabled = state !== "ready" || !hasUpdate;
                 if (state === "checking") {
