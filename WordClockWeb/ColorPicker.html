@@ -54,15 +54,15 @@
             <div id="snake-status" role="status"></div>
             <button id="snake-restart" type="button">Opnieuw spelen</button>
             <div class="slider-row">
-                <label for="snake-lengthmode">Lengtemodus (1=constant, 2=groeiend):</label>
-                <span id="snake-lengthmode-value">2</span>
-            </div>
-            <input type="range" id="snake-lengthmode" min="1" max="2" value="2" />
-            <div class="slider-row">
                 <label for="brightness-snake">Helderheid (1-255):</label>
                 <span id="brightness-snake-value">64</span>
             </div>
             <input type="range" id="brightness-snake" min="1" max="255" value="64" />
+            <div class="slider-row">
+                <label for="snake-lengthmode">Lengtemodus (1=constant, 2=groeiend):</label>
+                <span id="snake-lengthmode-value">2</span>
+            </div>
+            <input type="range" id="snake-lengthmode" min="1" max="2" value="2" />
             <div class="slider-row">
                 <label for="snake-targets">Aantal targets (1-5):</label>
                 <span id="snake-targets-value">1</span>
@@ -71,59 +71,64 @@
         </div>
 
         <div id="rippleControls" class="wrapper">
-            <label for="ripple-palette">Kleurpalet:</label>
-            <select id="ripple-palette"></select>
-            <div class="slider-row">
-                <label for="ripple-speed">Snelheid (1-10):</label>
-                <span id="ripple-speed-value">5</span>
-            </div>
-            <input type="range" id="ripple-speed" min="1" max="10" value="5" />
-            <div class="slider-row">
-                <label for="ripple-count">Aantal rimpels (1-5):</label>
-                <span id="ripple-count-value">2</span>
-            </div>
-            <input type="range" id="ripple-count" min="1" max="5" value="2" />
             <div class="slider-row">
                 <label for="ripple-brightness">Helderheid (1-255):</label>
                 <span id="ripple-brightness-value">64</span>
             </div>
             <input type="range" id="ripple-brightness" min="1" max="255" value="64" />
+            <div class="slider-row">
+                <label for="ripple-speed">Snelheid (1-10):</label>
+                <span id="ripple-speed-value">5</span>
+            </div>
+            <input type="range" id="ripple-speed" min="1" max="10" value="5" />
+            <label for="ripple-palette">Kleurpalet:</label>
+            <select id="ripple-palette"></select>
+            <div class="slider-row">
+                <label for="ripple-count">Aantal rimpels (1-5):</label>
+                <span id="ripple-count-value">2</span>
+            </div>
+            <input type="range" id="ripple-count" min="1" max="5" value="2" />
         </div>
 
         <div id="hourglassControls" class="wrapper">
-            <div class="slider-row">
-                <label for="hourglass-speed">Valsnelheid (1-10):</label>
-                <span id="hourglass-speed-value">5</span>
-            </div>
-            <input type="range" id="hourglass-speed" min="1" max="10" value="5" />
             <div class="slider-row">
                 <label for="hourglass-brightness">Helderheid (1-255):</label>
                 <span id="hourglass-brightness-value">64</span>
             </div>
             <input type="range" id="hourglass-brightness" min="1" max="255" value="64" />
+            <div class="slider-row">
+                <label for="hourglass-speed">Valsnelheid (1-10):</label>
+                <span id="hourglass-speed-value">5</span>
+            </div>
+            <input type="range" id="hourglass-speed" min="1" max="10" value="5" />
         </div>
 
         <div id="firefliesControls" class="wrapper">
-            <label for="fly-palette">Kleurpalet:</label>
-            <select id="fly-palette"></select>
-            <div class="slider-row">
-                <label for="fly-speed">Snelheid (1-10):</label>
-                <span id="fly-speed-value">5</span>
-            </div>
-            <input type="range" id="fly-speed" min="1" max="10" value="5" />
-            <div class="slider-row">
-                <label for="fly-count">Aantal (1-20):</label>
-                <span id="fly-count-value">8</span>
-            </div>
-            <input type="range" id="fly-count" min="1" max="20" value="8" />
             <div class="slider-row">
                 <label for="fly-brightness">Helderheid (1-255):</label>
                 <span id="fly-brightness-value">64</span>
             </div>
             <input type="range" id="fly-brightness" min="1" max="255" value="64" />
+            <div class="slider-row">
+                <label for="fly-speed">Snelheid (1-10):</label>
+                <span id="fly-speed-value">5</span>
+            </div>
+            <input type="range" id="fly-speed" min="1" max="10" value="5" />
+            <label for="fly-palette">Kleurpalet:</label>
+            <select id="fly-palette"></select>
+            <div class="slider-row">
+                <label for="fly-count">Aantal (1-20):</label>
+                <span id="fly-count-value">8</span>
+            </div>
+            <input type="range" id="fly-count" min="1" max="20" value="8" />
         </div>
 
         <div id="wordclockControls" class="wrapper">
+            <div class="slider-row">
+                <label for="brightness-clock">Helderheid (0-255):</label>
+                <span id="brightness-clock-value">64</span>
+            </div>
+            <input type="range" id="brightness-clock" min="0" max="255" value="64" />
             <label for="clock-transition">Overgang:</label>
             <select id="clock-transition">
                 <option value="0">Normaal</option>
@@ -156,62 +161,57 @@
                     <span class="slider-yn"></span>
                 </label>
             </div>
-            <div class="slider-row">
-                <label for="brightness-clock">Helderheid (0-255):</label>
-                <span id="brightness-clock-value">64</span>
-            </div>
-            <input type="range" id="brightness-clock" min="0" max="255" value="64" />
         
         </div>
 
         <div id="scroll-options" class="wrapper">
+            <div class="slider-row">
+                <label for="scroll-brightness">Helderheid (0-255):</label>
+                <span id="scroll-brightness-value">255</span>
+            </div>
+            <input type="range" id="scroll-brightness" min="0" max="255" value="255" />
+            <div class="slider-row">
+                <label for="scroll-speed">Snelheid (1 = langzaam, 100 = snel):</label>
+                <span id="scroll-speed-value">56</span>
+            </div>
+            <input type="range" id="scroll-speed" min="1" max="100" value="56" />
             <button id="scroll-choose-color" type="button">Kies een kleur</button>
             <label for="scroll-text">Bericht:</label>
             <input type="text" id="scroll-text" placeholder="Typ je bericht hier" />
             <label for="scroll-duration">Aantal keer (0 = oneindig, maximaal 255):</label>
             <input type="number" id="scroll-duration" min="0" max="255" step="1" value="0" />
 
-            <div class="slider-row">
-                <label for="scroll-speed">Snelheid (1 = langzaam, 100 = snel):</label>
-                <span id="scroll-speed-value">56</span>
-            </div>
-            <input type="range" id="scroll-speed" min="1" max="100" value="56" />
-            <div class="slider-row">
-                <label for="scroll-brightness">Helderheid (0-255):</label>
-                <span id="scroll-brightness-value">255</span>
-            </div>
-            <input type="range" id="scroll-brightness" min="0" max="255" value="255" />
         </div>
 
-        <!-- RAINBOW speed -->
+        <!-- RAINBOW Controls -->
         <div id="rainbowControls" class="wrapper">
-            <div class="slider-row">
-                <label for="rainbow-speed">Snelheid (0 = 200 ms, 100 = 20 ms per frame):</label>
-                <span id="rainbow-speed-value">50</span>
-            </div>
-            <input type="range" id="rainbow-speed" min="0" max="100" value="50" />
             <!-- RAINBOW brightness-->
             <div class="slider-row">
                 <label for="brightness-rainbow">Helderheid (0-255):</label>
                 <span id="brightness-rainbow-value">128</span>
             </div>
             <input type="range" id="brightness-rainbow" min="0" max="255" value="128" />
+            <div class="slider-row">
+                <label for="rainbow-speed">Snelheid (0 = 200 ms, 100 = 20 ms per frame):</label>
+                <span id="rainbow-speed-value">50</span>
+            </div>
+            <input type="range" id="rainbow-speed" min="0" max="100" value="50" />
         </div>
 
         <!-- MATRIX_RAIN Controls -->
         <div id="matrixControls" class="wrapper">
-            <!-- snelheid -->
-            <div class="slider-row">
-                <label for="matrix-speed">Valsnelheid (1 = langzaam, 100 = snel):</label>
-                <span id="matrix-speed-value">50</span>
-            </div>
-            <input type="range" id="matrix-speed" min="1" max="100" value="50" />
             <!-- helderheid -->
             <div class="slider-row">
                 <label for="brightness-matrix">Helderheid kop (1-255):</label>
                 <span id="brightness-matrix-value">128</span>
             </div>
             <input type="range" id="brightness-matrix" min="1" max="255" value="128" />
+            <!-- snelheid -->
+            <div class="slider-row">
+                <label for="matrix-speed">Valsnelheid (1 = langzaam, 100 = snel):</label>
+                <span id="matrix-speed-value">50</span>
+            </div>
+            <input type="range" id="matrix-speed" min="1" max="100" value="50" />
             <div class="slider-row">
                 <label for="matrix-trail">Staartlengte (1-12):</label>
                 <span id="matrix-trail-value">6</span>
@@ -219,8 +219,14 @@
             <input type="range" id="matrix-trail" min="1" max="12" value="6" />
         </div>
 
-        <!-- FIRE Speed -->
+        <!-- FIRE Controls -->
         <div id="fireControls" class="wrapper">
+            <!-- helderheid -->
+            <div class="slider-row">
+                <label for="brightness-fire">Helderheid (1-255):</label>
+                <span id="brightness-fire-value">128</span>
+            </div>
+            <input type="range" id="brightness-fire" min="1" max="255" value="128" />
             <div class="slider-row">
                 <label for="fire-speed">Snelheid (ms per frame: 30 = snel, 200 = langzaam):</label>
                 <span id="fire-speed-value">80</span>
@@ -232,24 +238,24 @@
                 <span id="fire-intensity-value">128</span>
             </div>
             <input type="range" id="fire-intensity" min="1" max="255" value="128" />
-            <!-- helderheid -->
-            <div class="slider-row">
-                <label for="brightness-fire">Helderheid (1-255):</label>
-                <span id="brightness-fire-value">128</span>
-            </div>
-            <input type="range" id="brightness-fire" min="1" max="255" value="128" />
         </div>
 
         <!-- WAVES Controls -->
         <div id="wavesControls" class="wrapper">
-            <label for="wave-palette">Kleurpalet:</label>
-            <select id="wave-palette"></select>
-
+            <!-- helderheid -->
+            <div class="slider-row">
+                <label for="brightness-wave">Helderheid (1-255):</label>
+                <span id="brightness-wave-value">128</span>
+            </div>
+            <input type="range" id="brightness-wave" min="1" max="255" value="128" />
             <div class="slider-row">
                 <label for="wave-speed">Verticale snelheid (1-60):</label>
                 <span id="wave-speed-value">5</span>
             </div>
             <input type="range" id="wave-speed" min="1" max="60" value="5" />
+            <label for="wave-palette">Kleurpalet:</label>
+            <select id="wave-palette"></select>
+
 
             <div class="slider-row">
                 <label for="wave-scroll">Horizontale scroll (1-20):</label>
@@ -268,40 +274,40 @@
                 <span id="wave-color-speed-value">5</span>
             </div>
             <input type="range" id="wave-color-speed" min="1" max="50" value="5" />
-            <!-- helderheid -->
-            <div class="slider-row">
-                <label for="brightness-wave">Helderheid (1-255):</label>
-                <span id="brightness-wave-value">128</span>
-            </div>
-            <input type="range" id="brightness-wave" min="1" max="255" value="128" />
         </div>
 
         <!-- PLASMA Controls -->
         <div id="plasmaControls" class="wrapper">
-            <label for="plasma-palette">Kleurpalet:</label>
-            <select id="plasma-palette"></select>
-
-            <div class="slider-row">
-                <label for="plasma-speed">Snelheid (1-10):</label>
-                <span id="plasma-speed-value">5</span>
-            </div>
-            <input type="range" id="plasma-speed" min="1" max="10" value="5" />
-
-            <div class="slider-row">
-                <label for="plasma-scale">Schaal (1-50):</label>
-                <span id="plasma-scale-value">5</span>
-            </div>
-            <input type="range" id="plasma-scale" min="1" max="50" value="5" />
             <!-- helderheid -->
             <div class="slider-row">
                 <label for="brightness-plasma">Helderheid (1-255):</label>
                 <span id="brightness-plasma-value">64</span>
             </div>
             <input type="range" id="brightness-plasma" min="1" max="255" value="64" />
+            <div class="slider-row">
+                <label for="plasma-speed">Snelheid (1-10):</label>
+                <span id="plasma-speed-value">5</span>
+            </div>
+            <input type="range" id="plasma-speed" min="1" max="10" value="5" />
+            <label for="plasma-palette">Kleurpalet:</label>
+            <select id="plasma-palette"></select>
+
+
+            <div class="slider-row">
+                <label for="plasma-scale">Schaal (1-50):</label>
+                <span id="plasma-scale-value">5</span>
+            </div>
+            <input type="range" id="plasma-scale" min="1" max="50" value="5" />
         </div>
 
-        <!-- SNOW Speed -->
+        <!-- SNOW Controls -->
         <div id="snowControls" class="wrapper">
+            <!-- SNOW helderheid -->
+            <div class="slider-row">
+                <label for="brightness-snow">Helderheid (1-255):</label>
+                <span id="brightness-snow-value">64</span>
+            </div>
+            <input type="range" id="brightness-snow" min="1" max="255" value="64" />
             <div class="slider-row">
                 <label for="snow-speed">Snelheid (1-10):</label>
                 <span id="snow-speed-value">2</span>
@@ -319,16 +325,16 @@
                 <span id="snow-wind-value">2</span>
             </div>
             <input type="range" id="snow-wind" min="1" max="10" value="2" />
-            <!-- SNOW helderheid -->
-            <div class="slider-row">
-                <label for="brightness-snow">Helderheid (1-255):</label>
-                <span id="brightness-snow-value">64</span>
-            </div>
-            <input type="range" id="brightness-snow" min="1" max="255" value="64" />
         </div>
 
-        <!-- STARS Count -->
+        <!-- STARS Controls -->
         <div id="starsControls" class="wrapper">
+            <!-- STARS helderheid -->
+            <div class="slider-row">
+                <label for="brightness-stars">Helderheid (1-255):</label>
+                <span id="brightness-stars-value">64</span>
+            </div>
+            <input type="range" id="brightness-stars" min="1" max="255" value="64" />
             <div class="slider-row">
                 <label for="stars-count">Aantal sterren (1-100):</label>
                 <span id="stars-count-value">15</span>
@@ -352,15 +358,21 @@
                 <span id="stars-colormode-value">1</span>
             </div>
             <input type="range" id="stars-colormode" min="1" max="2" value="1" />
-            <!-- STARS helderheid -->
-            <div class="slider-row">
-                <label for="brightness-stars">Helderheid (1-255):</label>
-                <span id="brightness-stars-value">64</span>
-            </div>
-            <input type="range" id="brightness-stars" min="1" max="255" value="64" />
         </div>
         <!-- WARP Controls -->
         <div id="warpControls" class="wrapper">
+            <!-- helderheid -->
+            <div class="slider-row">
+                <label for="brightness-warp">Helderheid (1-255):</label>
+                <span id="brightness-warp-value">64</span>
+            </div>
+            <input type="range" id="brightness-warp" min="1" max="255" value="64" />
+            <!-- snelheid -->
+            <div class="slider-row">
+                <label for="warp-speed">Snelheid (1-10):</label>
+                <span id="warp-speed-value">7</span>
+            </div>
+            <input type="range" id="warp-speed" min="1" max="10" value="7" />
             <!-- kleurpalet -->
             <div class="slider-row">
                 <label for="warp-palette">Kleurpalet:</label>
@@ -376,19 +388,7 @@
                 </select>
             </div>
 
-            <!-- snelheid -->
-            <div class="slider-row">
-                <label for="warp-speed">Snelheid (1-10):</label>
-                <span id="warp-speed-value">7</span>
-            </div>
-            <input type="range" id="warp-speed" min="1" max="10" value="7" />
 
-            <!-- helderheid -->
-            <div class="slider-row">
-                <label for="brightness-warp">Helderheid (1-255):</label>
-                <span id="brightness-warp-value">64</span>
-            </div>
-            <input type="range" id="brightness-warp" min="1" max="255" value="64" />
 
             <!-- spiraalstap -->
             <div class="slider-row">
@@ -416,18 +416,23 @@
         </div>
         <!-- FIREWORKS Controls -->
         <div id="fwControls" class="wrapper">
-            <!-- aantal pijlen -->
             <div class="slider-row">
-                <label for="fw-count">Aantal pijlen:</label>
-                <span id="fw-count-value">2</span>
+                <label for="fw-brightness">Helderheid (1-255):</label>
+                <span id="fw-brightness-value">64</span>
             </div>
-            <input type="range" id="fw-count" min="1" max="10" value="2" />
+            <input type="range" id="fw-brightness" min="1" max="255" value="64" />
             <!-- speed -->
             <div class="slider-row">
                 <label for="fw-speed">Snelheid:</label>
                 <span id="fw-speed-value">4</span>
             </div>
             <input type="range" id="fw-speed" min="1" max="12" value="4" />
+            <!-- aantal pijlen -->
+            <div class="slider-row">
+                <label for="fw-count">Aantal pijlen:</label>
+                <span id="fw-count-value">2</span>
+            </div>
+            <input type="range" id="fw-count" min="1" max="10" value="2" />
             <!-- fading speed -->
             <div class="slider-row">
                 <label for="fw-fade-speed">Fadesnelheid:</label>
@@ -452,14 +457,21 @@
                 <span id="fw-burst-value">90</span>
             </div>
             <input type="range" id="fw-burst" min="0" max="100" value="90" />
-            <div class="slider-row">
-                <label for="fw-brightness">Helderheid (1-255):</label>
-                <span id="fw-brightness-value">64</span>
-            </div>
-            <input type="range" id="fw-brightness" min="1" max="255" value="64" />
         </div>
         <!-- AURORA Controls -->
         <div id="auControls" class="wrapper">
+            <!-- helderheid -->
+            <div class="slider-row">
+                <label for="brightness-au">Helderheid (1-255):</label>
+                <span id="brightness-au-value">64</span>
+            </div>
+            <input type="range" id="brightness-au" min="1" max="255" value="64" />
+            <!-- au speed -->
+            <div class="slider-row">
+                <label for="au-speed">Snelheid:</label>
+                <span id="au-speed-value">7</span>
+            </div>
+            <input type="range" id="au-speed" min="1" max="10" value="7" />
             <!-- kleurpalet -->
             <div class="slider-row">
                 <label for="au-palette">Kleurpalet:</label>
@@ -471,12 +483,6 @@
                 <span id="au-time-value">6</span>
             </div>
             <input type="range" id="au-time" min="0" max="12" value="6" />
-            <!-- au speed -->
-            <div class="slider-row">
-                <label for="au-speed">Snelheid:</label>
-                <span id="au-speed-value">7</span>
-            </div>
-            <input type="range" id="au-speed" min="1" max="10" value="7" />
             <!-- au scale -->
             <div class="slider-row">
                 <label for="au-scale">Schaal:</label>
@@ -489,27 +495,27 @@
                 <span id="au-yoffset-value">90</span>
             </div>
             <input type="range" id="au-yoffset" min="1" max="100" value="90" />
-            <!-- helderheid -->
-            <div class="slider-row">
-                <label for="brightness-au">Helderheid (1-255):</label>
-                <span id="brightness-au-value">64</span>
-            </div>
-            <input type="range" id="brightness-au" min="1" max="255" value="64" />
         </div>
         <!-- CONFETTi Controls -->
         <div id="confControls" class="wrapper">
-            <!-- density -->
+            <!-- helderheid -->
             <div class="slider-row">
-                <label for="conf-density">Kans op snipper (1-255):</label>
-                <span id="conf-density-value">50</span>
+                <label for="brightness-conf">Helderheid (1-255):</label>
+                <span id="brightness-conf-value">64</span>
             </div>
-            <input type="range" id="conf-density" min="1" max="255" value="50" />
+            <input type="range" id="brightness-conf" min="1" max="255" value="64" />
             <!-- snelheid -->
             <div class="slider-row">
                 <label for="conf-speed">Snelheid (1-200):</label>
                 <span id="conf-speed-value">100</span>
             </div>
             <input type="range" id="conf-speed" min="1" max="200" value="100" />
+            <!-- density -->
+            <div class="slider-row">
+                <label for="conf-density">Kans op snipper (1-255):</label>
+                <span id="conf-density-value">50</span>
+            </div>
+            <input type="range" id="conf-density" min="1" max="255" value="50" />
             <!-- fade -->
             <div class="slider-row">
                 <label for="conf-fade">Fadesnelheid (1-200):</label>
@@ -522,12 +528,6 @@
                 <span id="conf-sat-value">200</span>
             </div>
             <input type="range" id="conf-sat" min="1" max="255" value="200" /> 
-            <!-- helderheid -->
-            <div class="slider-row">
-                <label for="brightness-conf">Helderheid (1-255):</label>
-                <span id="brightness-conf-value">64</span>
-            </div>
-            <input type="range" id="brightness-conf" min="1" max="255" value="64" />
         </div>
 
         <button id="start-effect">Start effect</button>
